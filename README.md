@@ -98,3 +98,98 @@ Your ultimate goal? Deliver every letter in record time and conquer all levels t
 # Style Guide
 
 To ensure smooth collaboration on this project, please adhere to the style guide provided at the link below: https://google.github.io/styleguide/csharp-style.html
+
+# System Architecture
+
+**1. Game Manager / Core Loop**
+
+- **File:** `Scripts/Core/GameManager.cs`
+- **Responsibilities:**
+    - Manage game states (MainMenu, InGame, Pause, GameOver).
+    - Handle level transitions and overall timing.
+
+---
+
+**2. Player Controller**
+
+- **Files:** `Scripts/Player/PlayerController.cs`, `Scripts/Player/PlayerAnimation.cs`
+- **Responsibilities:**
+    - Process input and control movement (bike/foot).
+    - Trigger animations based on actions (idle, delivering).
+
+---
+
+**3. Level Manager**
+
+- **File:** `Scripts/Level/LevelManager.cs`
+- **Responsibilities:**
+    - Load level layouts, boundaries, and delivery zones.
+    - Manage dynamic difficulty adjustments.
+
+---
+
+**4. Delivery System**
+
+- **File:** `Scripts/Level/DeliveryZone.cs`
+- **Responsibilities:**
+    - Detect mail delivery via trigger zones.
+    - Update scoring based on delivery performance.
+
+---
+
+**5. Obstacle Manager**
+
+- **Files:** `Scripts/Obstacles/ObstacleManager.cs`, `Scripts/Obstacles/DogAI.cs`
+- **Responsibilities:**
+    - Spawn and control hazards (dogs, cars, etc.).
+    - Apply penalties on collision (e.g., stun effect).
+
+---
+
+**6. UI Manager**
+
+- **File:** `Scripts/UI/UIManager.cs`
+- **Responsibilities:**
+    - Update in-game HUD (timer, score, delivery count).
+    - Manage main menu interactions.
+
+---
+
+**7. Audio Manager**
+
+- **File:** `Scripts/Audio/AudioManager.cs`
+- **Responsibilities:**
+    - Play background music and sound effects.
+    - Synchronize audio with game events (delivery, collision).
+
+---
+
+**8. Integration with Unity’s Built-In Systems**
+
+- **Physics & Collision:**
+    
+    Use Unity’s built-in physics engine to handle collision detection. Attach appropriate colliders (BoxCollider, SphereCollider, etc.) to your prefabs.
+    
+- **Animation:**
+    
+    Use the Animator Controller (located in the `Animations/` folder) to control player and obstacle animations. Configure transitions and parameters based on game state (e.g., "isDelivering", "isStunned").
+    
+- **Input:**
+    
+    Unity’s Input System is utilized in `PlayerController.cs` for processing movement and action triggers.
+
+# **Implementation Flow**
+
+1. **Scene Initialization:**
+    - The **MainMenu** scene (in `Scenes/MainMenu.unity`) loads.
+    - Upon starting the game, `GameManager.cs` initializes and loads the first level via `LevelManager.cs`.
+2. **Gameplay Loop:**
+    - **`PlayerController.cs`** captures input and updates the player’s movement.
+    - When the player enters a delivery zone (trigger detected in `DeliveryZone.cs`), the delivery system confirms the action and updates the score.
+    - **`ObstacleManager.cs`** (and its components like `DogAI.cs`) handle dynamic hazards and trigger penalties on collision.
+3. **UI & Audio:**
+    - **`UIManager.cs`** continuously updates the timer and score on the HUD.
+    - **`AudioManager.cs`** plays sounds tied to specific actions (e.g., delivery confirmations, collisions).
+4. **Level Transition & Game Over:**
+    - `GameManager.cs` monitors the countdown timer.
+    - When time runs out or all deliveries are made, `GameManager.cs` transitions the game state, either ending the level or moving on to a more challenging one.
