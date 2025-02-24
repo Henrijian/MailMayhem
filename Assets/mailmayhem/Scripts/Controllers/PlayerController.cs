@@ -147,7 +147,7 @@ public class PlayerController : MonoBehaviour {
             {
                 joystickName = "Keyboard";
                 usingJoystick = false;
-                Debug.Log("Using Keyboard");
+                // Debug.Log("Using Keyboard");
 
                 // WASD
                 float h = Input.GetAxis("Horizontal");

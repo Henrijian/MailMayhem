@@ -21,10 +21,6 @@ public class CharacterAnimator : MonoBehaviour {
 
 	protected virtual void Update () {
 		animator.SetFloat("Speed Percent", navmeshAgent.velocity.magnitude/navmeshAgent.speed,.1f,Time.deltaTime);
-        if (Input.GetButtonDown("Fire1"))
-        {
-            animator.SetTrigger("Throw");
-        }
 	}
 
 	protected virtual void OnAttack() {
