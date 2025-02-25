@@ -15918,7 +15918,7 @@ MonoBehaviour:
     type: 3}
   handTransform: {fileID: 1790580876}
   playerTransform: {fileID: 707818204}
-  throwForce: 10
+  throwForce: 20
 --- !u!1 &1482091328
 GameObject:
   m_ObjectHideFlags: 0

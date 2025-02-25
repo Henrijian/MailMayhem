@@ -25,7 +25,7 @@ public class ThrowController : MonoBehaviour
         Rigidbody rb = mail.GetComponent<Rigidbody>();
         if (rb != null)
         {
-            rb.AddForce(playerTransform.right * throwForce, ForceMode.VelocityChange);
+            rb.AddForce(playerTransform.forward * throwForce, ForceMode.VelocityChange);
         }
     }
 }
