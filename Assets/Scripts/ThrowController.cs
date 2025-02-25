@@ -20,7 +20,6 @@ public class ThrowController : MonoBehaviour
     public void SpawnMail()
     {
         GameObject mail = Instantiate(mailPrefab, handTransform.position, handTransform.rotation);
-        Debug.Log($"Position: {handTransform.position}");
 
         // If you want it to fly outward, attach a Rigidbody to your mail prefab.
         Rigidbody rb = mail.GetComponent<Rigidbody>();
