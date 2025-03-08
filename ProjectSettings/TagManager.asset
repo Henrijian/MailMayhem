@@ -9,6 +9,9 @@ TagManager:
   - Enemy
   - GameManager
   - Mail
+  - FxTemporaire
+  - Collectable
+  - AudioPlayer
   layers:
   - Default
   - TransparentFX
