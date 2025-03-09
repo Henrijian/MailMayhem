@@ -1,11 +1,13 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using TMPro;
 
 public class DestinationController : MonoBehaviour
 {
     public List<GameObject> mailboxes;
     public GameObject predictedMailbox;
+    [SerializeField] TextMeshProUGUI deliveryUI;
     private GameObject currMailboxObj;
     private Animator anim;	
     public GameObject successUI;
@@ -13,6 +15,7 @@ public class DestinationController : MonoBehaviour
     private CanvasGroup canvasGroup;
     public int mailboxesDelivered = 0;
     private int currMailbox = -1;
+    private DeliveryController deliveryObject;
 
     void Awake()
     {
@@ -56,8 +59,9 @@ public class DestinationController : MonoBehaviour
     void Update()
     {
         float distanceToTarget = Vector3.Distance(currMailboxObj.transform.position, this.transform.position);
-        if( distanceToTarget <= 1.5){
+        if( distanceToTarget <= 1.5 & mailboxesDelivered<mailboxesToDeliver){
             mailboxesDelivered += 1;
+            deliveryUI.text = "Delivered: " + mailboxesDelivered + "/" + mailboxesToDeliver;
             setNextWaypoint();
         }
     }
