@@ -1,0 +1,64 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class DestinationController : MonoBehaviour
+{
+    public List<GameObject> mailboxes;
+    public GameObject predictedMailbox;
+    private GameObject currMailboxObj;
+    private Animator anim;	
+    public GameObject successUI;
+    public int mailboxesToDeliver = 5;
+    private CanvasGroup canvasGroup;
+    public int mailboxesDelivered = 0;
+    private int currMailbox = -1;
+
+    void Awake()
+    {
+        Time.timeScale = 1f;
+        canvasGroup = successUI.GetComponent<CanvasGroup>();
+        if(canvasGroup == null){
+            Debug.LogError("CanvasGroup is null:", canvasGroup);
+        }
+    }
+    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    void Start()
+    {
+        setNextWaypoint();
+    }
+
+    private void setNextWaypoint(){
+        if(mailboxesDelivered>=mailboxesToDeliver){
+            canvasGroup.interactable = true;
+            canvasGroup.blocksRaycasts = true;
+            canvasGroup.alpha = 1f;
+            Time.timeScale = 0f;
+        }
+        else{
+            if(mailboxes.Count == 0){
+                Debug.Log("no mailboxes set");
+            }
+            else{
+                currMailbox = Random.Range(0,mailboxes.Count - 1);
+                currMailboxObj = mailboxes[currMailbox];
+                mailboxes.RemoveAt(currMailbox);
+                predictedMailbox.transform.position = currMailboxObj.transform.position;
+            }
+        }
+    }
+
+    private void setMailboxAnimation(){
+        anim = currMailboxObj.GetComponent<Animator>();
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        float distanceToTarget = Vector3.Distance(currMailboxObj.transform.position, this.transform.position);
+        if( distanceToTarget <= 1.5){
+            mailboxesDelivered += 1;
+            setNextWaypoint();
+        }
+    }
+}

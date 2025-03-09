@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.SceneManagement;
 
 public class RespawnManager : MonoBehaviour 
 {
@@ -44,6 +45,10 @@ public class RespawnManager : MonoBehaviour
 
         // Log
         Debug.LogFormat("Respawn Player {0}", newPlayer.name);
+    }
+
+    public void ReloadScene(){
+        SceneManager.LoadScene("Game - v2");
     }
 
     public void DoEnemyRespawn(GameObject enemyPrefab, Vector3 respawnSpot, Quaternion respawnRotation, GameObject oldEnemy)    
