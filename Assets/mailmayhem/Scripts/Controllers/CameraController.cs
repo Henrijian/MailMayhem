@@ -6,26 +6,25 @@ using UnityEngine;
  */
 public class CameraController : MonoBehaviour {
 
-    public Transform target;                   // The player's transform
-    public float smoothSpeed = 2f;               // Smoothing speed for camera movement
+    public Transform target;                   
+    public float smoothSpeed = 2f;               
 
-    // Zoom parameters
-    public float currentZoom = 1f;               // Current zoom multiplier
-    public float maxZoom = 3f;                   // Maximum zoom level
-    public float minZoom = 0.3f;                 // Minimum zoom level
-    public float zoomSensitivity = 0.7f;         // Zoom sensitivity
+   
+    public float currentZoom = 2f;               
+    public float maxZoom = 2f;                  
+    public float minZoom = 0.3f;                 
+    public float zoomSensitivity = 0.7f;         
 
-    // Camera positioning parameters (relative to the player)
-    public float distance = 5f;                  // Reduced horizontal distance behind the player
-    public float height = 2f;                    // Reduced vertical offset above the player
-    public float sideOffset = 0f;                // Optional lateral offset
+    
+    public float distance = 7f;                  
+    public float height = 4f;                   
+    public float sideOffset = 0f;                
 
     // Collision avoidance parameter
-    public float collisionOffset = 0.5f;         // How far from an obstacle the camera should stay
+    public float collisionOffset = 0.5f;         
 
-    private float zoomSmoothV;                   // Velocity reference for SmoothDamp (zoom)
-    private float targetZoom;                    // The desired zoom level
-
+    private float zoomSmoothV;                   
+    private float targetZoom;                    
     void Start() {
         targetZoom = currentZoom;
     }
@@ -44,8 +43,8 @@ public class CameraController : MonoBehaviour {
     }
 
     void LateUpdate() {
-        // Calculate the desired camera position so that it stays behind the player.
-        // We use the player's forward vector to always position the camera behind them.
+        // Calculates the desired camera position so that it stays behind the player.
+        
         Vector3 desiredPosition = target.position 
             - target.forward * (distance * currentZoom) 
             + Vector3.up * (height * currentZoom)
