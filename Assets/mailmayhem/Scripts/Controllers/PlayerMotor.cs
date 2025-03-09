@@ -3,85 +3,86 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.AI;
 
-/* This component moves our player.
-		- If we have a focus move towards that.
-		- If we don't move to the desired point.
-*/
-
 [RequireComponent(typeof(NavMeshAgent))]
-[RequireComponent(typeof(PlayerController))]
-public class PlayerMotor : MonoBehaviour {
+public class PlayerMotor : MonoBehaviour
+{
+    public NavMeshAgent agent;
+    public LayerMask groundLayer; // Ground detection layer for raycasting
 
-	Transform target;
-	public NavMeshAgent agent;     // Reference to our NavMeshAgent
+    private Transform target;
 
-	void Start ()
-	{
-		agent = GetComponent<NavMeshAgent>();
-		GetComponent<PlayerController>().onFocusChangedCallback += OnFocusChanged;
-	}
-
-    public void WASDMove(bool usingJoystick)
+    void Start()
     {
-        // Check if is keyboard controller or joystick
-        if (!usingJoystick)
+        agent = GetComponent<NavMeshAgent>();
+    }
+
+    void Update()
+    {
+        // If we have a focus target, move towards it
+        if (target != null)
         {
-            // WASD movement
-            Vector3 goal = transform.position
-                  + Camera.main.transform.right * Input.GetAxis("Horizontal")
-                  + Camera.main.transform.forward * Input.GetAxis("Vertical");
-            
-            // move our agent to goal/destination
-            agent.SetDestination(goal);
-        }
-        else
-        {
-            // Joystick Axis movement
-            Vector3 goal = transform.position
-                 + Camera.main.transform.right * Input.GetAxis("Horizontal Joystick")
-                 + Camera.main.transform.forward * Input.GetAxis("Vertical Joystick");
-           
-            // move our agent to goal/destination
-            agent.SetDestination(goal);
+            MoveToPoint(target.position);
+            FaceTarget();
         }
     }
 
-	public void MoveToPoint (Vector3 point)
-	{
-        // point click move
-        agent.SetDestination(point);
-	}
+    public void WASDMove(bool usingJoystick)
+    {
+        Vector3 goal;
 
-	void OnFocusChanged (Interactable newFocus)
-	{
-		if (newFocus != null)
-		{
-			agent.stoppingDistance = newFocus.radius*.8f;
-			agent.updateRotation = false;
+        if (!usingJoystick)
+        {
+            // WASD movement (Keyboard)
+            goal = transform.position
+                  + Camera.main.transform.right * Input.GetAxis("Horizontal")
+                  + Camera.main.transform.forward * Input.GetAxis("Vertical");
+        }
+        else
+        {
+            // Joystick movement
+            goal = transform.position
+                 + Camera.main.transform.right * Input.GetAxis("Horizontal Joystick")
+                 + Camera.main.transform.forward * Input.GetAxis("Vertical Joystick");
+        }
 
-			target = newFocus.interactionTransform;
-		}
-		else
-		{
-			agent.stoppingDistance = 0f;
-			agent.updateRotation = true;
-			target = null;
-		}
-	}
+        Vector3 groundPosition = GetGroundPosition(goal);
+        if (groundPosition != Vector3.zero)
+        {
+            agent.SetDestination(groundPosition);
+        }
+    }
 
-	void Update ()
-	{
-		if (target != null)
-		{
-			MoveToPoint (target.position);
-			FaceTarget ();
-		}
-	}
+    public void MoveToPoint(Vector3 point)
+    {
+        // Move directly to the point, checking for ground below
+        Vector3 groundPosition = GetGroundPosition(point);
+        if (groundPosition != Vector3.zero)
+        {
+            agent.SetDestination(groundPosition);
+        }
+    }
 
-	void FaceTarget()
-	{
-		Vector3 direction = (target.position - transform.position).normalized;
-		Quaternion lookRotation = Quaternion.LookRotation(new Vector3(direction.x, 0, direction.z));
-		transform.rotation = Quaternion.Slerp(transform.rotation, lookRotation, Time.deltaTime * 5f);
-	}
+    Vector3 GetGroundPosition(Vector3 targetPosition)
+    {
+        RaycastHit hit;
+        // Perform a raycast to detect the ground under the target position
+        if (Physics.Raycast(targetPosition + Vector3.up * 10f, Vector3.down, out hit, Mathf.Infinity, groundLayer))
+        {
+            return hit.point;  // Returns the point on the ground
+        }
+        return Vector3.zero; // No valid ground detected
+    }
+
+    public void OnFocusChanged(Transform newTarget)
+    {
+        target = newTarget;
+    }
+
+    void FaceTarget()
+    {
+        // Make the player face the target
+        Vector3 direction = (target.position - transform.position).normalized;
+        Quaternion lookRotation = Quaternion.LookRotation(new Vector3(direction.x, 0, direction.z));
+        transform.rotation = Quaternion.Slerp(transform.rotation, lookRotation, Time.deltaTime * 5f);
+    }
 }

@@ -5,11 +5,17 @@ EditorBuildSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 2
   m_Scenes:
-  - enabled: 1
+  - enabled: 0
     path: Assets/mailmayhem/Scenes/Menu.unity
     guid: 525ab6ec4787d7a47af7e3c8cf884a46
-  - enabled: 1
+  - enabled: 0
     path: Assets/mailmayhem/Scenes/Game.unity
     guid: b0bee10fd2df7e846b20cf37e378fe8b
+  - enabled: 1
+    path: Assets/mailmayhem/Scenes/GameMenu - v2.unity
+    guid: 6e860fa0c807a4a95ae7d8a7db371c70
+  - enabled: 1
+    path: Assets/mailmayhem/Scenes/Game - v2.unity
+    guid: 7da5672fb3029447f9add8d7c03ff441
   m_configObjects: {}
   m_UseUCBPForAssetBundles: 0

@@ -17,8 +17,18 @@ public class BeeSpawner : MonoBehaviour
         }
 
         // Start the coroutine for spawning bees
+        StartCoroutine(SpawnBeeSwarmWithDelay());
+    }
+
+
+    private IEnumerator SpawnBeeSwarmWithDelay()
+    {
+        Debug.Log("Waiting for 10 seconds before starting bee attacks...");
+        yield return new WaitForSeconds(10); // Initial delay before first spawn
         StartCoroutine(SpawnBeeSwarmRepeatedly());
     }
+
+
 
     private IEnumerator SpawnBeeSwarmRepeatedly()
     {
