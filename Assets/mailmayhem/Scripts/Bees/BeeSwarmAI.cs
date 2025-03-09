@@ -51,7 +51,7 @@ public class BeeSwarmAI : MonoBehaviour
             float distance = Vector3.Distance(transform.position, player.position);
             float maxDistance = 20f;
             float minVolume = 0f;
-            float maxVolume = 0.5f; // Unity's AudioSource volume ranges from 0 to 1
+            float maxVolume = 0.3f; // Unity's AudioSource volume ranges from 0 to 1
 
             // Normalize the distance to a 0-1 range (1 when close, 0 when far)
             float normalizedVolume = Mathf.InverseLerp(maxDistance, 0, distance);

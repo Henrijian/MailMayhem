@@ -12432,6 +12432,7 @@ GameObject:
   - component: {fileID: 707818214}
   - component: {fileID: 707818215}
   - component: {fileID: 707818216}
+  - component: {fileID: 707818217}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -12607,6 +12608,9 @@ MonoBehaviour:
   groundLayer:
     serializedVersion: 2
     m_Bits: 256
+  footstepSounds:
+  - {fileID: 8300000, guid: 653cc756819342a479d0c396ecab1979, type: 3}
+  footstepDelay: 0.5
 --- !u!114 &707818213
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -12671,6 +12675,103 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0c3c478cc115c458e88f06e73ca1afc8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!82 &707818217
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 707818203}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 1
+  m_Volume: 0.2
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1 &709956558
 GameObject:
   m_ObjectHideFlags: 0
@@ -33891,6 +33992,79 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1871392895}
   m_CullTransparentMesh: 1
+--- !u!1001 &1874762443
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 675409306218607416, guid: 9d7c5574983e7484aa72a33d911fb338,
+        type: 3}
+      propertyPath: m_Name
+      value: BeeSpawner
+      objectReference: {fileID: 0}
+    - target: {fileID: 1764299833658856349, guid: 9d7c5574983e7484aa72a33d911fb338,
+        type: 3}
+      propertyPath: player
+      value: 
+      objectReference: {fileID: 707818204}
+    - target: {fileID: 2138331022991812404, guid: 9d7c5574983e7484aa72a33d911fb338,
+        type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 77.50201
+      objectReference: {fileID: 0}
+    - target: {fileID: 2138331022991812404, guid: 9d7c5574983e7484aa72a33d911fb338,
+        type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 3.113
+      objectReference: {fileID: 0}
+    - target: {fileID: 2138331022991812404, guid: 9d7c5574983e7484aa72a33d911fb338,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 91.718
+      objectReference: {fileID: 0}
+    - target: {fileID: 2138331022991812404, guid: 9d7c5574983e7484aa72a33d911fb338,
+        type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2138331022991812404, guid: 9d7c5574983e7484aa72a33d911fb338,
+        type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2138331022991812404, guid: 9d7c5574983e7484aa72a33d911fb338,
+        type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2138331022991812404, guid: 9d7c5574983e7484aa72a33d911fb338,
+        type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2138331022991812404, guid: 9d7c5574983e7484aa72a33d911fb338,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2138331022991812404, guid: 9d7c5574983e7484aa72a33d911fb338,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2138331022991812404, guid: 9d7c5574983e7484aa72a33d911fb338,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 9d7c5574983e7484aa72a33d911fb338, type: 3}
 --- !u!1 &1877568056
 GameObject:
   m_ObjectHideFlags: 0
@@ -40142,8 +40316,6 @@ SceneRoots:
   - {fileID: 474625593}
   - {fileID: 662712228}
   - {fileID: 707818204}
-  - {fileID: 535668684}
-  - {fileID: 1032130407}
   - {fileID: 13050531}
   - {fileID: 1950484697}
   - {fileID: 1463609851}
@@ -40231,3 +40403,4 @@ SceneRoots:
   - {fileID: 655305646}
   - {fileID: 975504089}
   - {fileID: 1597812910}
+  - {fileID: 1874762443}

@@ -4,6 +4,7 @@ using UnityEngine;
 using UnityEngine.AI;
 
 [RequireComponent(typeof(NavMeshAgent))]
+[RequireComponent(typeof(AudioSource))]
 public class PlayerMotor : MonoBehaviour
 {
     public NavMeshAgent agent;
@@ -11,9 +12,16 @@ public class PlayerMotor : MonoBehaviour
 
     private Transform target;
 
+    private AudioSource footstepAudio; // AudioSource component
+    public AudioClip[] footstepSounds; // Array of footstep sounds
+    public float footstepDelay = 0.5f; // Delay between footstep sounds
+    private float lastFootstepTime = 0f;
+
     void Start()
     {
         agent = GetComponent<NavMeshAgent>();
+
+        footstepAudio = GetComponent<AudioSource>(); // Get the AudioSource
     }
 
     void Update()
@@ -49,6 +57,22 @@ public class PlayerMotor : MonoBehaviour
         if (groundPosition != Vector3.zero)
         {
             agent.SetDestination(groundPosition);
+        }
+
+        if (agent.velocity.magnitude > 0.1f && Time.time - lastFootstepTime > footstepDelay)
+        {
+            PlayFootstepSound();
+            lastFootstepTime = Time.time; // Reset footstep timer
+        }
+    }
+
+    private void PlayFootstepSound()
+    {
+        if (footstepSounds.Length > 0 && footstepAudio != null)
+        {
+            int randomIndex = Random.Range(0, footstepSounds.Length); // Pick a random footstep sound
+            footstepAudio.clip = footstepSounds[randomIndex];
+            footstepAudio.Play();
         }
     }
 

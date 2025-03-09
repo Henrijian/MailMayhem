@@ -29,7 +29,6 @@ public class BeeSpawner : MonoBehaviour
     }
 
 
-
     private IEnumerator SpawnBeeSwarmRepeatedly()
     {
         while (true)
