@@ -16458,6 +16458,11 @@ PrefabInstance:
       propertyPath: animator
       value: 
       objectReference: {fileID: 1001695323}
+    - target: {fileID: 114137349308567322, guid: cf3ba3f94ffb64771b5027388bd5aba1,
+        type: 3}
+      propertyPath: deathClip
+      value: 
+      objectReference: {fileID: 8300000, guid: 8ba28627741b147668519c98f324859d, type: 3}
     - target: {fileID: 114223839862102894, guid: cf3ba3f94ffb64771b5027388bd5aba1,
         type: 3}
       propertyPath: damage.baseValue
@@ -37732,6 +37737,21 @@ PrefabInstance:
         type: 3}
       propertyPath: m_SizeDelta.y
       value: 30
+      objectReference: {fileID: 0}
+    - target: {fileID: 2343905586146208895, guid: 9d6dc08772027dc45a2d0f1e3d746326,
+        type: 3}
+      propertyPath: m_LocalScale.x
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 2343905586146208895, guid: 9d6dc08772027dc45a2d0f1e3d746326,
+        type: 3}
+      propertyPath: m_LocalScale.y
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 2343905586146208895, guid: 9d6dc08772027dc45a2d0f1e3d746326,
+        type: 3}
+      propertyPath: m_LocalScale.z
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 2343905586146208895, guid: 9d6dc08772027dc45a2d0f1e3d746326,
         type: 3}
