@@ -612,6 +612,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   hitEffectPrefab: {fileID: 2001013487845843665, guid: 8edb75638f43842faaa3aefe1286ed6b,
     type: 3}
+  player: {fileID: 1001695298}
 --- !u!4 &13050536 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6093130062214748640, guid: c00920257c35c40e5abc896227a8cbb3,
@@ -9755,6 +9756,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   hitEffectPrefab: {fileID: 2001013487845843665, guid: 8edb75638f43842faaa3aefe1286ed6b,
     type: 3}
+  player: {fileID: 1001695298}
 --- !u!4 &510273708 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6093130062214748640, guid: c00920257c35c40e5abc896227a8cbb3,
@@ -10443,6 +10445,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   hitEffectPrefab: {fileID: 2001013487845843665, guid: 8edb75638f43842faaa3aefe1286ed6b,
     type: 3}
+  player: {fileID: 1001695298}
 --- !u!4 &553397272 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6093130062214748640, guid: c00920257c35c40e5abc896227a8cbb3,
@@ -20251,6 +20254,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   hitEffectPrefab: {fileID: 2001013487845843665, guid: 8edb75638f43842faaa3aefe1286ed6b,
     type: 3}
+  player: {fileID: 1001695298}
 --- !u!4 &997902663 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6093130062214748640, guid: c00920257c35c40e5abc896227a8cbb3,
@@ -20400,6 +20404,7 @@ MonoBehaviour:
   successUI: {fileID: 920559505}
   mailboxesToDeliver: 5
   mailboxesDelivered: 0
+  winMusicObject: {fileID: 1678233833}
 --- !u!95 &1001695323
 Animator:
   serializedVersion: 7
@@ -20434,6 +20439,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0c3c478cc115c458e88f06e73ca1afc8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  score: 0
 --- !u!114 &1001695325
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -21862,6 +21868,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   hitEffectPrefab: {fileID: 2001013487845843665, guid: 8edb75638f43842faaa3aefe1286ed6b,
     type: 3}
+  player: {fileID: 1001695298}
 --- !u!4 &1128135470 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6093130062214748640, guid: c00920257c35c40e5abc896227a8cbb3,
@@ -22375,6 +22382,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   hitEffectPrefab: {fileID: 2001013487845843665, guid: 8edb75638f43842faaa3aefe1286ed6b,
     type: 3}
+  player: {fileID: 1001695298}
 --- !u!4 &1198800160 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6093130062214748640, guid: c00920257c35c40e5abc896227a8cbb3,
@@ -24876,7 +24884,7 @@ AudioSource:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1372196023}
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
@@ -28683,6 +28691,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   hitEffectPrefab: {fileID: 2001013487845843665, guid: 8edb75638f43842faaa3aefe1286ed6b,
     type: 3}
+  player: {fileID: 1001695298}
 --- !u!4 &1576182228 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6093130062214748640, guid: c00920257c35c40e5abc896227a8cbb3,
@@ -31177,6 +31186,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 49390a4c390e842a0b058fe789abeb1c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  sceneName: Game - v2
 --- !u!114 &1663205181
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -31716,103 +31726,21 @@ MonoBehaviour:
   height: 3
   sideOffset: 0
   collisionOffset: 0.5
---- !u!82 &1678233839
-AudioSource:
+--- !u!114 &1678233839
+MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1678233833}
   m_Enabled: 1
-  serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
-  m_audioClip: {fileID: 8300000, guid: 6627e5b556ee14e449cb86e99d510ddc, type: 3}
-  m_Resource: {fileID: 8300000, guid: 6627e5b556ee14e449cb86e99d510ddc, type: 3}
-  m_PlayOnAwake: 1
-  m_Volume: 1
-  m_Pitch: 1
-  Loop: 1
-  Mute: 0
-  Spatialize: 0
-  SpatializePostEffects: 0
-  Priority: 128
-  DopplerLevel: 1
-  MinDistance: 1
-  MaxDistance: 500
-  Pan2D: 0
-  rolloffMode: 0
-  BypassEffects: 0
-  BypassListenerEffects: 0
-  BypassReverbZones: 0
-  rolloffCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 1
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    - serializedVersion: 3
-      time: 1
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  panLevelCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  spreadCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  reverbZoneMixCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 1
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 19ce412d340a2f545945106c8c4257a5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  startSound: {fileID: 8300000, guid: 8b1783bf80f0f41b38f4835866672f32, type: 3}
+  gameMusic: {fileID: 8300000, guid: 6627e5b556ee14e449cb86e99d510ddc, type: 3}
+  winNoise: {fileID: 8300000, guid: 399fa26f9fac5804ab653fcb000df7f2, type: 3}
 --- !u!82 &1678233840
 AudioSource:
   m_ObjectHideFlags: 0
@@ -31823,9 +31751,9 @@ AudioSource:
   m_Enabled: 1
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
-  m_audioClip: {fileID: 8300000, guid: 8b1783bf80f0f41b38f4835866672f32, type: 3}
-  m_Resource: {fileID: 8300000, guid: 8b1783bf80f0f41b38f4835866672f32, type: 3}
-  m_PlayOnAwake: 1
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1
   Loop: 0
@@ -32845,6 +32773,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 49390a4c390e842a0b058fe789abeb1c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  sceneName: Game - v2
 --- !u!114 &1723287436
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -35726,6 +35655,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   hitEffectPrefab: {fileID: 2001013487845843665, guid: 8edb75638f43842faaa3aefe1286ed6b,
     type: 3}
+  player: {fileID: 1001695298}
 --- !u!4 &1879679068 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6093130062214748640, guid: c00920257c35c40e5abc896227a8cbb3,
@@ -36321,6 +36251,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   hitEffectPrefab: {fileID: 2001013487845843665, guid: 8edb75638f43842faaa3aefe1286ed6b,
     type: 3}
+  player: {fileID: 1001695298}
 --- !u!4 &1903984317 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6093130062214748640, guid: c00920257c35c40e5abc896227a8cbb3,

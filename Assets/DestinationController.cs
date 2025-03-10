@@ -16,6 +16,7 @@ public class DestinationController : MonoBehaviour
     public int mailboxesDelivered = 0;
     private int currMailbox = -1;
     private DeliveryController deliveryObject;
+    public GameObject winMusicObject;
 
     void Awake()
     {
@@ -24,6 +25,12 @@ public class DestinationController : MonoBehaviour
         if(canvasGroup == null){
             Debug.LogError("CanvasGroup is null:", canvasGroup);
         }
+
+        deliveryObject = GetComponent<DeliveryController>();
+        if(deliveryObject == null){
+            Debug.LogError("deliveryObject is null:", deliveryObject);
+        }
+
     }
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -33,6 +40,7 @@ public class DestinationController : MonoBehaviour
 
     private void setNextWaypoint(){
         if(mailboxesDelivered>=mailboxesToDeliver){
+            winMusicObject.GetComponent<AudioHandler>().PlayWinMusic();
             canvasGroup.interactable = true;
             canvasGroup.blocksRaycasts = true;
             canvasGroup.alpha = 1f;
@@ -58,11 +66,17 @@ public class DestinationController : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        float distanceToTarget = Vector3.Distance(currMailboxObj.transform.position, this.transform.position);
-        if( distanceToTarget <= 1.5 & mailboxesDelivered<mailboxesToDeliver){
-            mailboxesDelivered += 1;
-            deliveryUI.text = "Delivered: " + mailboxesDelivered + "/" + mailboxesToDeliver;
-            setNextWaypoint();
+        if( deliveryObject.GetScore()>mailboxesDelivered){
+            if( mailboxesDelivered<mailboxesToDeliver){
+                mailboxesDelivered += 1;
+                deliveryUI.text = "Delivered: " + mailboxesDelivered + "/" + mailboxesToDeliver;
+                setNextWaypoint();
+            }
         }
+
+    }
+
+    public GameObject getCurrentMailbox(){
+        return currMailboxObj;
     }
 }

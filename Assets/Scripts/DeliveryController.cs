@@ -5,7 +5,7 @@ public class DeliveryController : MonoBehaviour
 {
     public static DeliveryController instance;
 
-    private int score = 0;
+    public int score = 0;
 
     private void Awake()
     {
@@ -18,6 +18,10 @@ public class DeliveryController : MonoBehaviour
     {
         score += amount;
         Debug.Log($"{score} mail delivered");
+    }
+
+    public int GetScore(){
+        return score;
     }
 
     // You may also want a method to reset or retrieve the score.

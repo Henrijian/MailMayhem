@@ -3,22 +3,38 @@ using UnityEngine;
 public class MailBox : MonoBehaviour
 {
     public GameObject hitEffectPrefab;  // Assign your particle prefab in Inspector
+    public GameObject player;
+    private DestinationController destinationController;
+
+    void Awake(){
+        destinationController = player.GetComponent<DestinationController>();
+        if(destinationController == null){
+            Debug.LogError("destinationController is null:", destinationController);
+        }
+    } 
+
     private void OnTriggerEnter(Collider other)
     {
         // If the mail has a tag "Mail" or a Mail script
         if (other.CompareTag("Mail"))
         {
-            // Increase score
-            DeliveryController.instance.AddScore(1);
+            if(destinationController.getCurrentMailbox() == this.gameObject){
+                // Increase score
+                DeliveryController.instance.AddScore(1);
+                AudioSource audioSource = GetComponent<AudioSource>();
+                audioSource.Play(0);
 
-            // Instantiate the effect
-            SpawnHitEffect(other.transform.position);
 
-            // Option 1: Destroy the mail
-            Destroy(other.gameObject);
+                // Instantiate the effect
+                SpawnHitEffect(other.transform.position);
 
-            // Option 2: Or disable/hide it if you want a different behavior
-            // other.gameObject.SetActive(false);
+                // Option 1: Destroy the mail
+                Destroy(other.gameObject);
+
+                // Option 2: Or disable/hide it if you want a different behavior
+                // other.gameObject.SetActive(false);
+            }
+
         }
     }
 
