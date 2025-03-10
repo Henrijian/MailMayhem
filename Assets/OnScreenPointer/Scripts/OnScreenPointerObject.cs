@@ -65,13 +65,15 @@ namespace OnScreenPointerPlugin
 
         private void OnDisable()
         {
+            if (!uiImage) return;
             uiImage?.gameObject?.SetActive(false);
         }
 
         private void OnDestroy()
         {
-            if(uiImage?.gameObject)
-             Destroy(uiImage.gameObject);
+            if (!uiImage) return;
+            if (uiImage?.gameObject)
+                Destroy(uiImage.gameObject);
         }
         // Update is called once per frame
         void Update()
