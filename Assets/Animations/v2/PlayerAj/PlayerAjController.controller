@@ -52,31 +52,6 @@ AnimatorStateMachine:
   m_ExitPosition: {x: 800, y: 120, z: 0}
   m_ParentStateMachinePosition: {x: 800, y: 20, z: 0}
   m_DefaultState: {fileID: 2524102235403367570}
---- !u!1101 &-3210283725167833493
-AnimatorStateTransition:
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_Name: 
-  m_Conditions:
-  - m_ConditionMode: 1
-    m_ConditionEvent: Throw
-    m_EventTreshold: 0
-  m_DstStateMachine: {fileID: 0}
-  m_DstState: {fileID: -1061487907309483216}
-  m_Solo: 0
-  m_Mute: 0
-  m_IsExit: 0
-  serializedVersion: 3
-  m_TransitionDuration: 0.25
-  m_TransitionOffset: 0
-  m_ExitTime: 0.75
-  m_HasExitTime: 0
-  m_HasFixedDuration: 1
-  m_InterruptionSource: 0
-  m_OrderedInterruption: 1
-  m_CanTransitionToSelf: 1
 --- !u!1101 &-1826432184641420790
 AnimatorStateTransition:
   m_ObjectHideFlags: 1
@@ -140,7 +115,7 @@ AnimatorController:
   m_AnimatorParameters:
   - m_Name: Speed Percent
     m_Type: 1
-    m_DefaultFloat: 2
+    m_DefaultFloat: 1
     m_DefaultInt: 0
     m_DefaultBool: 0
     m_Controller: {fileID: 9100000}
@@ -204,7 +179,7 @@ BlendTree:
   - serializedVersion: 2
     m_Motion: {fileID: -203655887218126122, guid: a480ff5528f2d456c9f5dd6237c2f40a,
       type: 3}
-    m_Threshold: 0.54
+    m_Threshold: 0
     m_Position: {x: 0, y: 0}
     m_TimeScale: 1
     m_CycleOffset: 0
@@ -213,7 +188,7 @@ BlendTree:
   - serializedVersion: 2
     m_Motion: {fileID: -203655887218126122, guid: 945d5ecd12943433fa8ca08a78cac1ea,
       type: 3}
-    m_Threshold: 0.77
+    m_Threshold: 0.3
     m_Position: {x: 0, y: 0}
     m_TimeScale: 1
     m_CycleOffset: 0
@@ -230,7 +205,7 @@ BlendTree:
     m_Mirror: 0
   m_BlendParameter: Speed Percent
   m_BlendParameterY: Blend
-  m_MinThreshold: 0.54
+  m_MinThreshold: 0
   m_MaxThreshold: 1
   m_UseAutomaticThresholds: 0
   m_NormalizedBlendValues: 0
@@ -565,7 +540,6 @@ AnimatorStateMachine:
   m_AnyStateTransitions:
   - {fileID: 1101175767082062382}
   - {fileID: 1101133976367110856}
-  - {fileID: -3210283725167833493}
   - {fileID: 3963524710597366227}
   m_EntryTransitions: []
   m_StateMachineTransitions: {}
