@@ -162,7 +162,8 @@ PlayerSettings:
   androidSupportedAspectRatio: 1
   androidMaxAspectRatio: 2.1
   androidMinAspectRatio: 1
-  applicationIdentifier: {}
+  applicationIdentifier:
+    Standalone: com.GMT-8-Studio.GMT-8-Studio-MailMayhem
   buildNumber:
     Standalone: 0
     VisionOS: 0
@@ -735,7 +736,7 @@ PlayerSettings:
   qnxGraphicConfPath: 
   apiCompatibilityLevel: 6
   captureStartupLogs: {}
-  activeInputHandler: 0
+  activeInputHandler: 2
   windowsGamepadBackendHint: 0
   cloudProjectId: 69b9623b-ff59-4f50-b4b2-29f3a2745e42
   framebufferDepthMemorylessMode: 0
