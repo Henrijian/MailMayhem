@@ -17,6 +17,11 @@ public class AnimationAndMovementController : MonoBehaviour
     public float secondJumpAdditionalHeight = 0.5f;
     public float thirdJumpAdditionalHeight = 0.5f;
 
+    [Header("FX Settings")]
+    public AudioClip jumpSound;
+    public AudioSource audioSource;
+    public ParticleSystem jumpParticlePrefab; 
+
     // Declare reference variables
     PlayerInput playerInput;
     CharacterController characterController;
@@ -101,7 +106,6 @@ public class AnimationAndMovementController : MonoBehaviour
         float timeToApex = maxJumpTime / 2;
         gravity = (-2 * maxJumpHeight) / Mathf.Pow(timeToApex, 2);
         initialJumpVelocity = (2 * maxJumpHeight) / timeToApex;
-        Debug.Log("gravity: " + gravity);
         // second jump
         timeToApex = Mathf.Sqrt((2 * secondJumpAdditionalHeight) / -gravity);
         float secondJumpInitialJumpVelocity = (2 * secondJumpAdditionalHeight) / timeToApex;
@@ -213,6 +217,18 @@ public class AnimationAndMovementController : MonoBehaviour
                 appliedMovement.y += initialJumpVelocities[jumpCount];
                 isJumpAnimating = true;
                 animator.SetBool(isJumpingHash, true);
+
+                // play the jump sound
+                if (audioSource && jumpSound)
+                {
+                    audioSource.PlayOneShot(jumpSound);
+                }
+
+                if (jumpParticlePrefab)
+                {
+                    // instantiate it at player's position
+                    Instantiate(jumpParticlePrefab, transform.position, Quaternion.identity);
+                }
             }
             jumpRequested = false;
         }
