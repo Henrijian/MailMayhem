@@ -612,6 +612,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   hitEffectPrefab: {fileID: 2001013487845843665, guid: 8edb75638f43842faaa3aefe1286ed6b,
     type: 3}
+  player: {fileID: 0}
 --- !u!1 &14556241
 GameObject:
   m_ObjectHideFlags: 0
@@ -8602,6 +8603,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   hitEffectPrefab: {fileID: 2001013487845843665, guid: 8edb75638f43842faaa3aefe1286ed6b,
     type: 3}
+  player: {fileID: 0}
 --- !u!1 &514200463
 GameObject:
   m_ObjectHideFlags: 0
@@ -9021,6 +9023,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   hitEffectPrefab: {fileID: 2001013487845843665, guid: 8edb75638f43842faaa3aefe1286ed6b,
     type: 3}
+  player: {fileID: 0}
 --- !u!1 &556544471
 GameObject:
   m_ObjectHideFlags: 0
@@ -12190,6 +12193,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   animator: {fileID: 1481686723}
+  deathClip: {fileID: 0}
 --- !u!114 &707818209
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -12203,6 +12207,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   animator: {fileID: 1481686723}
+  deathClip: {fileID: 0}
 --- !u!114 &707818210
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -12255,6 +12260,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 800384c0bbcee824096adf00f64aa2ec, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  footstepSounds:
+  - {fileID: 8300000, guid: 653cc756819342a479d0c396ecab1979, type: 3}
+  footstepDelay: 0.5
   turnSpeed: 360
   smoothSpeed: 0.1
   defaultStoppingDistance: 0.1
@@ -12323,6 +12331,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0c3c478cc115c458e88f06e73ca1afc8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  score: 0
 --- !u!82 &707818217
 AudioSource:
   m_ObjectHideFlags: 0
@@ -18631,6 +18640,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   hitEffectPrefab: {fileID: 2001013487845843665, guid: 8edb75638f43842faaa3aefe1286ed6b,
     type: 3}
+  player: {fileID: 0}
 --- !u!1 &999327906
 GameObject:
   m_ObjectHideFlags: 0
@@ -20251,6 +20261,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   hitEffectPrefab: {fileID: 2001013487845843665, guid: 8edb75638f43842faaa3aefe1286ed6b,
     type: 3}
+  player: {fileID: 0}
 --- !u!4 &1141833160 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4440821290338226, guid: f80e5f5bd83dd2146a9b12b6d4810a6d,
@@ -20758,6 +20769,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   hitEffectPrefab: {fileID: 2001013487845843665, guid: 8edb75638f43842faaa3aefe1286ed6b,
     type: 3}
+  player: {fileID: 0}
 --- !u!1 &1200872726
 GameObject:
   m_ObjectHideFlags: 0
@@ -26843,6 +26855,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   hitEffectPrefab: {fileID: 2001013487845843665, guid: 8edb75638f43842faaa3aefe1286ed6b,
     type: 3}
+  player: {fileID: 0}
 --- !u!1 &1579058634
 GameObject:
   m_ObjectHideFlags: 0
@@ -33165,6 +33178,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   hitEffectPrefab: {fileID: 2001013487845843665, guid: 8edb75638f43842faaa3aefe1286ed6b,
     type: 3}
+  player: {fileID: 0}
 --- !u!1001 &1887108102
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -33739,6 +33753,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   hitEffectPrefab: {fileID: 2001013487845843665, guid: 8edb75638f43842faaa3aefe1286ed6b,
     type: 3}
+  player: {fileID: 0}
 --- !u!1 &1905699965 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 100014, guid: b836817eff26a034bbd13884590ce648,

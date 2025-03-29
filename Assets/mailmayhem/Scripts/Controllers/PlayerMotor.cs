@@ -5,12 +5,18 @@ using UnityEngine.AI;
 
 [RequireComponent(typeof(NavMeshAgent))]
 [RequireComponent(typeof(PlayerController))]
+[RequireComponent(typeof(AudioSource))]
 public class PlayerMotor : MonoBehaviour {
 
     [Header("References")]
     private NavMeshAgent navAgent;
     private PlayerController playerController;
     private Transform target;
+
+    private AudioSource footstepAudio; // AudioSource component
+    public AudioClip[] footstepSounds; // Array of footstep sounds
+    public float footstepDelay = 0.5f; // Delay between footstep sounds
+    private float lastFootstepTime = 0f;
 
     [Header("Movement Settings")]
     [SerializeField] private float turnSpeed = 360f; // degrees per second
@@ -37,6 +43,8 @@ public class PlayerMotor : MonoBehaviour {
         navAgent.angularSpeed = 360f;
         navAgent.stoppingDistance = defaultStoppingDistance;
         navAgent.updateRotation = true;
+
+        footstepAudio = GetComponent<AudioSource>();
 
         // Subscribe to focus change events.
         playerController.onFocusChangedCallback += OnFocusChanged;
@@ -96,6 +104,22 @@ public class PlayerMotor : MonoBehaviour {
         if (navAgent.remainingDistance > navAgent.stoppingDistance) {
             Vector3 smoothPos = Vector3.SmoothDamp(transform.position, navAgent.nextPosition, ref velocitySmooth, smoothSpeed);
             transform.position = smoothPos;
+        }
+
+        if (navAgent.velocity.magnitude > 0.1f && Time.time - lastFootstepTime > footstepDelay)
+        {
+            PlayFootstepSound();
+            lastFootstepTime = Time.time; // Reset footstep timer
+        }
+    }
+
+    private void PlayFootstepSound()
+    {
+        if (footstepSounds.Length > 0 && footstepAudio != null)
+        {
+            int randomIndex = Random.Range(0, footstepSounds.Length); // Pick a random footstep sound
+            footstepAudio.clip = footstepSounds[randomIndex];
+            footstepAudio.Play();
         }
     }
 
