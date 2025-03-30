@@ -20,7 +20,7 @@ public class AnimationAndMovementController : MonoBehaviour
     [Header("FX Settings")]
     public AudioClip jumpSound;
     public AudioSource audioSource;
-    public ParticleSystem jumpParticlePrefab; 
+    public ParticleSystem jumpParticlePrefab;
 
     // Declare reference variables
     PlayerInput playerInput;
@@ -132,7 +132,7 @@ public class AnimationAndMovementController : MonoBehaviour
 
         if (isMovementPressed)
         {
-             // create a new rotation based on where the player is currently pressing
+            // create a new rotation based on where the player is currently pressing
             Quaternion targetRotation = Quaternion.LookRotation(positionToLookAt);
             transform.rotation = Quaternion.Slerp(currentRotation, targetRotation, rotationSpeed * Time.deltaTime);
         }
@@ -269,11 +269,13 @@ public class AnimationAndMovementController : MonoBehaviour
     {
         // enable the character controls action map
         playerInput.CharacterControls.Enable();
+        characterController.enabled = true;
     }
 
     void OnDisable()
     {
         // disable the character controls action map
+        characterController.enabled = false;
         playerInput.CharacterControls.Disable();
     }
 }
