@@ -33,11 +33,11 @@ public class ScooterMounterController : MonoBehaviour
         isRidingHash = Animator.StringToHash("isRiding");
 
         // Set the player input callbacks
-        playerInput.CharacterControls.Equip.started += onEquip;
-        playerInput.CharacterControls.Equip.canceled += onEquip;
+        playerInput.CharacterControls.Equip.started += OnEquip;
+        playerInput.CharacterControls.Equip.canceled += OnEquip;
     }
 
-    void onEquip(InputAction.CallbackContext context)
+    void OnEquip(InputAction.CallbackContext context)
     {
         isEquipPressed = context.ReadValueAsButton();
     }

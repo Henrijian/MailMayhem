@@ -612,7 +612,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   hitEffectPrefab: {fileID: 2001013487845843665, guid: 8edb75638f43842faaa3aefe1286ed6b,
     type: 3}
-  player: {fileID: 1077265406061093}
+  player: {fileID: 707659871}
 --- !u!4 &13050536 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6093130062214748640, guid: c00920257c35c40e5abc896227a8cbb3,
@@ -8426,7 +8426,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &462965294
 Transform:
   m_ObjectHideFlags: 0
@@ -9838,7 +9838,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   hitEffectPrefab: {fileID: 2001013487845843665, guid: 8edb75638f43842faaa3aefe1286ed6b,
     type: 3}
-  player: {fileID: 1077265406061093}
+  player: {fileID: 707659871}
 --- !u!4 &510273708 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6093130062214748640, guid: c00920257c35c40e5abc896227a8cbb3,
@@ -10625,7 +10625,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   hitEffectPrefab: {fileID: 2001013487845843665, guid: 8edb75638f43842faaa3aefe1286ed6b,
     type: 3}
-  player: {fileID: 1077265406061093}
+  player: {fileID: 707659871}
 --- !u!4 &553397272 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6093130062214748640, guid: c00920257c35c40e5abc896227a8cbb3,
@@ -13752,11 +13752,51 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c2b4d67c351f54d63ab4e3af19f931ea, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  animator: {fileID: 0}
-  mailPrefab: {fileID: 0}
-  handTransform: {fileID: 0}
-  playerTransform: {fileID: 0}
+  mailPrefab: {fileID: 8898513332339211283, guid: d63a0e7b07f164e459ae801335145cf7,
+    type: 3}
+  handTransform: {fileID: 1211489803}
   throwForce: 10
+--- !u!114 &707659884
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 707659871}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0c3c478cc115c458e88f06e73ca1afc8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  score: 0
+--- !u!114 &707659885
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 707659871}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d405c81dfb8248d47aae38cd622c7edf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  mailboxes:
+  - {fileID: 510273704}
+  - {fileID: 1128135466}
+  - {fileID: 553397268}
+  - {fileID: 13050532}
+  - {fileID: 1879679064}
+  - {fileID: 1903984313}
+  - {fileID: 997902659}
+  - {fileID: 1198800156}
+  - {fileID: 1576182224}
+  predictedMailbox: {fileID: 532178064}
+  deliveryUI: {fileID: 260096357}
+  successUI: {fileID: 920559505}
+  mailboxesToDeliver: 5
+  mailboxesDelivered: 0
+  winMusicObject: {fileID: 1678233833}
 --- !u!1 &709956558
 GameObject:
   m_ObjectHideFlags: 0
@@ -20203,7 +20243,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   hitEffectPrefab: {fileID: 2001013487845843665, guid: 8edb75638f43842faaa3aefe1286ed6b,
     type: 3}
-  player: {fileID: 1077265406061093}
+  player: {fileID: 707659871}
 --- !u!4 &997902663 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6093130062214748640, guid: c00920257c35c40e5abc896227a8cbb3,
@@ -20395,11 +20435,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c2b4d67c351f54d63ab4e3af19f931ea, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  animator: {fileID: 1001695323}
   mailPrefab: {fileID: 2446067745185892228, guid: fcf88aa2b6b2c43459472c224e45329e,
     type: 3}
   handTransform: {fileID: 0}
-  playerTransform: {fileID: 4548737497286569}
   throwForce: 10
 --- !u!1001 &1010995388
 PrefabInstance:
@@ -21190,6 +21228,14 @@ PrefabInstance:
         type: 3}
       insertIndex: -1
       addedObject: {fileID: 707659883}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: f2ee0bad40ee84752a65bcc2689c0246,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 707659884}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: f2ee0bad40ee84752a65bcc2689c0246,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 707659885}
   m_SourcePrefab: {fileID: 100100000, guid: f2ee0bad40ee84752a65bcc2689c0246, type: 3}
 --- !u!1 &1079440631
 GameObject:
@@ -22043,7 +22089,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   hitEffectPrefab: {fileID: 2001013487845843665, guid: 8edb75638f43842faaa3aefe1286ed6b,
     type: 3}
-  player: {fileID: 1077265406061093}
+  player: {fileID: 707659871}
 --- !u!4 &1128135470 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6093130062214748640, guid: c00920257c35c40e5abc896227a8cbb3,
@@ -22557,7 +22603,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   hitEffectPrefab: {fileID: 2001013487845843665, guid: 8edb75638f43842faaa3aefe1286ed6b,
     type: 3}
-  player: {fileID: 1077265406061093}
+  player: {fileID: 707659871}
 --- !u!4 &1198800160 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6093130062214748640, guid: c00920257c35c40e5abc896227a8cbb3,
@@ -22786,6 +22832,12 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1204796614}
   m_Mesh: {fileID: 4300170, guid: dd15d523466812948857e7cdf18546dd, type: 3}
+--- !u!4 &1211489803 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1852576806548013000, guid: f2ee0bad40ee84752a65bcc2689c0246,
+    type: 3}
+  m_PrefabInstance: {fileID: 1078228867}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1214230902
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -28939,7 +28991,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   hitEffectPrefab: {fileID: 2001013487845843665, guid: 8edb75638f43842faaa3aefe1286ed6b,
     type: 3}
-  player: {fileID: 1077265406061093}
+  player: {fileID: 707659871}
 --- !u!4 &1576182228 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6093130062214748640, guid: c00920257c35c40e5abc896227a8cbb3,
@@ -35874,7 +35926,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   hitEffectPrefab: {fileID: 2001013487845843665, guid: 8edb75638f43842faaa3aefe1286ed6b,
     type: 3}
-  player: {fileID: 1077265406061093}
+  player: {fileID: 707659871}
 --- !u!4 &1879679068 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6093130062214748640, guid: c00920257c35c40e5abc896227a8cbb3,
@@ -36470,7 +36522,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   hitEffectPrefab: {fileID: 2001013487845843665, guid: 8edb75638f43842faaa3aefe1286ed6b,
     type: 3}
-  player: {fileID: 1077265406061093}
+  player: {fileID: 707659871}
 --- !u!4 &1903984317 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6093130062214748640, guid: c00920257c35c40e5abc896227a8cbb3,

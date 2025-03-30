@@ -28,12 +28,12 @@ public class ScooterController : MonoBehaviour
         characterController = GetComponent<CharacterController>();
 
         // Set the player input callbacks
-        playerInput.CharacterControls.Move.started += onMovementInput;
-        playerInput.CharacterControls.Move.canceled += onMovementInput;
-        playerInput.CharacterControls.Move.performed += onMovementInput;
+        playerInput.CharacterControls.Move.started += OnMovementInput;
+        playerInput.CharacterControls.Move.canceled += OnMovementInput;
+        playerInput.CharacterControls.Move.performed += OnMovementInput;
     }
 
-    void onMovementInput(InputAction.CallbackContext context)
+    void OnMovementInput(InputAction.CallbackContext context)
     {
         currentMovementInput = context.ReadValue<Vector2>();
         // Calculate movement direction based on player's orientation
@@ -41,7 +41,7 @@ public class ScooterController : MonoBehaviour
         isMovementPressed = currentMovementInput.x != 0 || currentMovementInput.y != 0;
     }
 
-    void handleRotation()
+    void HandleRotation()
     {
         // the change in position our character should point to
         Vector3 positionToLookAt;
@@ -60,7 +60,7 @@ public class ScooterController : MonoBehaviour
         }
     }
 
-    void handleGravity()
+    void HandleGravity()
     {
         if (characterController.isGrounded)
         {
@@ -76,9 +76,9 @@ public class ScooterController : MonoBehaviour
 
     private void Update()
     {
-        handleRotation();
+        HandleRotation();
         characterController.Move(currentMovement * Time.deltaTime * moveSpeed);
-        handleGravity();
+        HandleGravity();
     }
 
     void OnEnable()

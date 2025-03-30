@@ -3,6 +3,9 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
+[RequireComponent(typeof(PlayerInput))]
+[RequireComponent(typeof(CharacterController))]
+[RequireComponent(typeof(Animator))]
 public class AnimationAndMovementController : MonoBehaviour
 {
     [Header("Movement Settings")]
@@ -68,18 +71,18 @@ public class AnimationAndMovementController : MonoBehaviour
         jumpCountHash = Animator.StringToHash("jumpCount");
 
         // Set the player input callbacks
-        playerInput.CharacterControls.Move.started += onMovementInput;
-        playerInput.CharacterControls.Move.canceled += onMovementInput;
-        playerInput.CharacterControls.Move.performed += onMovementInput;
-        playerInput.CharacterControls.Run.started += onRun;
-        playerInput.CharacterControls.Run.canceled += onRun;
-        playerInput.CharacterControls.Jump.started += onJump;
-        playerInput.CharacterControls.Jump.canceled += onJump;
+        playerInput.CharacterControls.Move.started += OnMovementInput;
+        playerInput.CharacterControls.Move.canceled += OnMovementInput;
+        playerInput.CharacterControls.Move.performed += OnMovementInput;
+        playerInput.CharacterControls.Run.started += OnRun;
+        playerInput.CharacterControls.Run.canceled += OnRun;
+        playerInput.CharacterControls.Jump.started += OnJump;
+        playerInput.CharacterControls.Jump.canceled += OnJump;
 
-        setupJumpVariables();
+        SetupJumpVariables();
     }
 
-    void onMovementInput(InputAction.CallbackContext context)
+    void OnMovementInput(InputAction.CallbackContext context)
     {
         currentMovementInput = context.ReadValue<Vector2>();
         // Calculate movement direction based on player's orientation
@@ -88,12 +91,12 @@ public class AnimationAndMovementController : MonoBehaviour
         isMovementPressed = currentMovementInput.x != 0 || currentMovementInput.y != 0;
     }
 
-    void onRun(InputAction.CallbackContext context)
+    void OnRun(InputAction.CallbackContext context)
     {
         isRunPressed = context.ReadValueAsButton();
     }
 
-    void onJump(InputAction.CallbackContext context)
+    void OnJump(InputAction.CallbackContext context)
     {
         if (context.started)
         {
@@ -101,7 +104,7 @@ public class AnimationAndMovementController : MonoBehaviour
         }
     }
 
-    void setupJumpVariables()
+    void SetupJumpVariables()
     {
         float timeToApex = maxJumpTime / 2;
         gravity = (-2 * maxJumpHeight) / Mathf.Pow(timeToApex, 2);
@@ -119,7 +122,7 @@ public class AnimationAndMovementController : MonoBehaviour
         initialJumpVelocities.Add(3, thirdJumpInitialJumpVelocity);
     }
 
-    void handleRotation()
+    void HandleRotation()
     {
         // the change in position our character should point to
         Vector3 positionToLookAt;
@@ -138,7 +141,7 @@ public class AnimationAndMovementController : MonoBehaviour
         }
     }
 
-    void handleAnimation()
+    void HandleAnimation()
     {
         bool isWalking = animator.GetBool(isWalkingHash);
         bool isRunning = animator.GetBool(isRunningHash);
@@ -162,7 +165,7 @@ public class AnimationAndMovementController : MonoBehaviour
         }
     }
 
-    void handleGravity()
+    void HandleGravity()
     {
         bool isFalling = currentMovement.y <= 0.0f;
         float fallMultiplier = 2.0f;
@@ -173,7 +176,7 @@ public class AnimationAndMovementController : MonoBehaviour
             {
                 animator.SetBool(isJumpingHash, false);
                 isJumpAnimating = false;
-                currentJumpResetRoutine = StartCoroutine(jumpResetRoutine());
+                currentJumpResetRoutine = StartCoroutine(JumpResetRoutine());
             }
             currentMovement.y = groundedGravity;
             appliedMovement.y = groundedGravity;
@@ -192,7 +195,7 @@ public class AnimationAndMovementController : MonoBehaviour
         }
     }
 
-    void handleJump()
+    void HandleJump()
     {
         if (jumpRequested)
         {
@@ -212,7 +215,7 @@ public class AnimationAndMovementController : MonoBehaviour
                     StopCoroutine(currentJumpResetRoutine);
                 }
                 animator.SetInteger(jumpCountHash, jumpCount);
-                setupJumpVariables();
+                SetupJumpVariables();
                 currentMovement.y += initialJumpVelocities[jumpCount];
                 appliedMovement.y += initialJumpVelocities[jumpCount];
                 isJumpAnimating = true;
@@ -234,7 +237,7 @@ public class AnimationAndMovementController : MonoBehaviour
         }
     }
 
-    IEnumerator jumpResetRoutine()
+    IEnumerator JumpResetRoutine()
     {
         yield return new WaitForSeconds(0.5f);
         jumpCount = 0;
@@ -243,8 +246,8 @@ public class AnimationAndMovementController : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        handleRotation();
-        handleAnimation();
+        HandleRotation();
+        HandleAnimation();
         if (isRunPressed)
         {
             appliedMovement.x = currentRunMovement.x;
@@ -256,8 +259,8 @@ public class AnimationAndMovementController : MonoBehaviour
             appliedMovement.z = currentMovement.z;
         }
         characterController.Move(appliedMovement * Time.deltaTime * moveSpeed);
-        handleGravity();
-        handleJump();
+        HandleGravity();
+        HandleJump();
     }
 
     void FixedUpdate()
