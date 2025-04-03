@@ -107,18 +107,6 @@ public class ScooterMounterController : MonoBehaviour
         playerController.enabled = true;
     }
 
-    void OnEnable()
-    {
-        // enable the character controls action map
-        playerInput.CharacterControls.Enable();
-    }
-
-    void OnDisable()
-    {
-        // disable the character controls action map
-        playerInput.CharacterControls.Disable();
-    }
-
     void OnTriggerEnter(Collider other)
     {
         GameObject collidedGameObject = other.transform.gameObject;

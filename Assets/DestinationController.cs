@@ -9,28 +9,22 @@ public class DestinationController : MonoBehaviour
     public GameObject predictedMailbox;
     [SerializeField] TextMeshProUGUI deliveryUI;
     private GameObject currMailboxObj;
-    private Animator anim;	
+    private Animator anim;
     public GameObject successUI;
     public int mailboxesToDeliver = 5;
     private CanvasGroup canvasGroup;
     public int mailboxesDelivered = 0;
     private int currMailbox = -1;
-    private DeliveryController deliveryObject;
     public GameObject winMusicObject;
 
     void Awake()
     {
         Time.timeScale = 1f;
         canvasGroup = successUI.GetComponent<CanvasGroup>();
-        if(canvasGroup == null){
+        if (canvasGroup == null)
+        {
             Debug.LogError("CanvasGroup is null:", canvasGroup);
         }
-
-        deliveryObject = GetComponent<DeliveryController>();
-        if(deliveryObject == null){
-            Debug.LogError("deliveryObject is null:", deliveryObject);
-        }
-
     }
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -38,20 +32,25 @@ public class DestinationController : MonoBehaviour
         setNextWaypoint();
     }
 
-    private void setNextWaypoint(){
-        if(mailboxesDelivered>=mailboxesToDeliver){
+    private void setNextWaypoint()
+    {
+        if (mailboxesDelivered >= mailboxesToDeliver)
+        {
             winMusicObject.GetComponent<AudioHandler>().PlayWinMusic();
             canvasGroup.interactable = true;
             canvasGroup.blocksRaycasts = true;
             canvasGroup.alpha = 1f;
             Time.timeScale = 0f;
         }
-        else{
-            if(mailboxes.Count == 0){
+        else
+        {
+            if (mailboxes.Count == 0)
+            {
                 Debug.Log("no mailboxes set");
             }
-            else{
-                currMailbox = Random.Range(0,mailboxes.Count - 1);
+            else
+            {
+                currMailbox = Random.Range(0, mailboxes.Count - 1);
                 currMailboxObj = mailboxes[currMailbox];
                 mailboxes.RemoveAt(currMailbox);
                 predictedMailbox.transform.position = currMailboxObj.transform.position;
@@ -59,15 +58,18 @@ public class DestinationController : MonoBehaviour
         }
     }
 
-    private void setMailboxAnimation(){
+    private void setMailboxAnimation()
+    {
         anim = currMailboxObj.GetComponent<Animator>();
     }
 
     // Update is called once per frame
     void Update()
     {
-        if( deliveryObject.GetScore()>mailboxesDelivered){
-            if( mailboxesDelivered<mailboxesToDeliver){
+        if (DeliveryController.instance.Delivered > mailboxesDelivered)
+        {
+            if (mailboxesDelivered < mailboxesToDeliver)
+            {
                 mailboxesDelivered += 1;
                 deliveryUI.text = "Delivered: " + mailboxesDelivered + "/" + mailboxesToDeliver;
                 setNextWaypoint();
@@ -76,7 +78,8 @@ public class DestinationController : MonoBehaviour
 
     }
 
-    public GameObject getCurrentMailbox(){
+    public GameObject getCurrentMailbox()
+    {
         return currMailboxObj;
     }
 }

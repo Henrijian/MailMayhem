@@ -20,7 +20,7 @@ public class MailBox : MonoBehaviour
         {
             if(destinationController.getCurrentMailbox() == this.gameObject){
                 // Increase score
-                DeliveryController.instance.AddScore(1);
+                DeliveryController.instance.Deliver(1);
                 AudioSource audioSource = GetComponent<AudioSource>();
                 audioSource.Play(0);
 

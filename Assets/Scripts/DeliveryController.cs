@@ -5,7 +5,24 @@ public class DeliveryController : MonoBehaviour
 {
     public static DeliveryController instance;
 
-    public int score = 0;
+    public int inventory = 5;
+    public int delivered = 0;
+
+    public int Inventory
+    {
+        get
+        {
+            return inventory;
+        }
+    }
+
+    public int Delivered
+    {
+        get
+        {
+            return delivered;
+        }
+    }
 
     private void Awake()
     {
@@ -14,13 +31,28 @@ public class DeliveryController : MonoBehaviour
         else Destroy(gameObject);
     }
 
-    public void AddScore(int amount)
+    public void RemoveInventory()
     {
-        score += amount;
-        Debug.Log($"{score} mail delivered");
+        if (inventory > 0)
+        {
+            inventory -= 1;
+            Debug.Log($"Remove inventory, {inventory} remained");
+        }
+        else
+        {
+            Debug.Log($"No inventory");
+        }
     }
 
-    public int GetScore(){
-        return score;
+    public void AddInventory()
+    {
+        inventory += 1;
+        Debug.Log($"Add inventory, {inventory} remained");
+    }
+
+    public void Deliver(int amount)
+    {
+        delivered += amount;
+        Debug.Log($"{delivered} delivered");
     }
 }
