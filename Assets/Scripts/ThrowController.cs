@@ -102,16 +102,6 @@ public class ThrowController : MonoBehaviour
         }
     }
 
-    private void PickUpMail(GameObject mail)
-    {
-        Debug.Log($"Pick up mail");
-        // Option 1: Destroy and increment some "mail in hand" count
-        // Option 2: Attach mail to player's hand transform or inventory
-        // For now, let's just do a simple approach:
-        Destroy(mail);
-        // Now the player can throw again if you track an "ammo" system, etc.
-    }
-
     // This method can be called via an Animation Event at the right moment in the throw animation.
     void ThrowObject()
     {

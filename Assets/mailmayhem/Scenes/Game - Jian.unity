@@ -14447,7 +14447,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c2b4d67c351f54d63ab4e3af19f931ea, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  thrownObjectPrefab: {fileID: 8898513332339211283, guid: d63a0e7b07f164e459ae801335145cf7,
+  thrownObjectPrefab: {fileID: 149754386728844871, guid: 27e80def8251d4a8894135d602c1e959,
     type: 3}
   throwingPosition: {fileID: 1211489803}
   throwForce: 10
@@ -29854,6 +29854,10 @@ PrefabInstance:
     - target: {fileID: 100000, guid: 47ef019eb3bddab469e56e5a31eebf68, type: 3}
       propertyPath: m_Name
       value: Road Intersection_01
+      objectReference: {fileID: 0}
+    - target: {fileID: 100000, guid: 47ef019eb3bddab469e56e5a31eebf68, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 400000, guid: 47ef019eb3bddab469e56e5a31eebf68, type: 3}
       propertyPath: m_LocalScale.z
