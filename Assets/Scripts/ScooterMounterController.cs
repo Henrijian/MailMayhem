@@ -47,7 +47,9 @@ public class ScooterMounterController : MonoBehaviour
     {
         if (isEquipPressed)
         {
+            Debug.Log($"Euip button is pressed");
             isEquipPressed = false;
+            Debug.Log($"isMounted = {isMounted}");
             if (!isMounted)
             {
                 // Attempt to mount
@@ -63,18 +65,21 @@ public class ScooterMounterController : MonoBehaviour
 
     private void MountScooter()
     {
+        Debug.Log($"Mount scooter");
+
         if (!scooterMounteeController)
         {
+            Debug.Log($"No scooter nearby");
             return;
         }
 
         // Check if the player is near the scooter
-        float scooterDistance = float.MaxValue;
-
-        scooterDistance = Vector3.Distance(transform.position, scooterMounteeController.transform.position);
+        float scooterDistance = Vector3.Distance(transform.position, scooterMounteeController.transform.position);
+        Debug.Log($"Distance to the scooter is {scooterDistance}");
 
         if (scooterDistance <= scooterCloseEnoughForRideDistance)
         {
+            Debug.Log($"Distance to the scooter is close enough to ride on");
             // Disable player movement
             playerController.enabled = false;
 
@@ -90,8 +95,11 @@ public class ScooterMounterController : MonoBehaviour
 
     private void UnmountScooter()
     {
+        Debug.Log($"Unmount scooter");
+
         if (!scooterMounteeController)
         {
+            Debug.Log($"No scooter ridden on");
             return;
         }
 
@@ -113,6 +121,7 @@ public class ScooterMounterController : MonoBehaviour
         if (collidedGameObject.GetComponent<ScooterMounteeCountroller>() != null)
         {
             scooterMounteeController = collidedGameObject.GetComponent<ScooterMounteeCountroller>();
+            Debug.Log($"On enter with the scooter mountee controller");
         }
     }
 
@@ -122,6 +131,21 @@ public class ScooterMounterController : MonoBehaviour
         if (collidedGameObject.GetComponent<ScooterController>() != null)
         {
             scooterMounteeController = null;
+            Debug.Log($"On exit with the scooter mountee controller");
         }
+    }
+
+    void OnEnable()
+    {
+        Debug.Log($"On enable ScooterMounterController");
+        // enable the character controls action map
+        playerInput.CharacterControls.Enable();
+    }
+
+    void OnDisable()
+    {
+        Debug.Log($"On disable ScooterMounterController");
+        // disable the character controls action map
+        playerInput.CharacterControls.Disable();
     }
 }

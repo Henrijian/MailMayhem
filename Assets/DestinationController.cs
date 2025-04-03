@@ -66,7 +66,7 @@ public class DestinationController : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (DeliveryController.instance.Delivered > mailboxesDelivered)
+        if (DeliveryController.instance && DeliveryController.instance.Delivered > mailboxesDelivered)
         {
             if (mailboxesDelivered < mailboxesToDeliver)
             {

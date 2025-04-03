@@ -41,6 +41,7 @@ public class AnimationAndMovementController : MonoBehaviour
     int isJumpingHash;
     int jumpCountHash;
     int throwHash;
+    int isDeadHash;
 
     // Variables to store player input values
     Vector2 currentMovementInput;
@@ -63,6 +64,27 @@ public class AnimationAndMovementController : MonoBehaviour
     Dictionary<int, float> initialJumpVelocities = new Dictionary<int, float>();
     Coroutine currentJumpResetRoutine = null;
 
+    // Dead variables
+    bool isDead = false;
+
+    public bool IsDead
+    {
+        set
+        {
+            Debug.Log($"IsDead = {isDead}, value = {value}");
+            if (value != isDead)
+            {
+                animator.SetBool(isDeadHash, value);
+                isDead = value;
+            }
+        }
+
+        get
+        {
+            return isDead;
+        }
+    }
+
     // Awake is called earlier than Start() in Unity's event life cycle
     void Awake()
     {
@@ -77,6 +99,7 @@ public class AnimationAndMovementController : MonoBehaviour
         isJumpingHash = Animator.StringToHash("isJumping");
         jumpCountHash = Animator.StringToHash("jumpCount");
         throwHash = Animator.StringToHash("throw");
+        isDeadHash = Animator.StringToHash("isDead");
 
         // Set the player input callbacks
         playerInput.CharacterControls.Move.started += OnMovementInput;
@@ -181,6 +204,12 @@ public class AnimationAndMovementController : MonoBehaviour
         {
             animator.SetBool(isRunningHash, false);
         }
+
+        if (isThrowPressed)
+        {
+            animator.SetTrigger(throwHash);
+            isThrowPressed = false;
+        }
     }
 
     void HandleGravity()
@@ -255,15 +284,6 @@ public class AnimationAndMovementController : MonoBehaviour
         }
     }
 
-    void HandleThrow()
-    {
-        if (isThrowPressed)
-        {
-            animator.SetTrigger(throwHash);
-            isThrowPressed = false;
-        }
-    }
-
     IEnumerator JumpResetRoutine()
     {
         yield return new WaitForSeconds(0.5f);
@@ -273,6 +293,11 @@ public class AnimationAndMovementController : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if (isDead)
+        {
+            return;
+        }
+
         HandleRotation();
         HandleAnimation();
         if (isRunPressed)
@@ -288,11 +313,15 @@ public class AnimationAndMovementController : MonoBehaviour
         characterController.Move(appliedMovement * Time.deltaTime * moveSpeed);
         HandleGravity();
         HandleJump();
-        HandleThrow();
     }
 
     void FixedUpdate()
     {
+        if (isDead)
+        {
+            return;
+        }
+
         animator.speed = animationSpeed;
     }
 
@@ -310,8 +339,13 @@ public class AnimationAndMovementController : MonoBehaviour
         playerInput.CharacterControls.Disable();
     }
 
-    private void OnTriggerEnter(Collider other)
+    void OnTriggerEnter(Collider other)
     {
+        if (isDead)
+        {
+            return;
+        }
+
         if (thrownObjectPrefab && other.CompareTag(thrownObjectPrefab.tag))
         {
             Mail mailComponent = other.gameObject.GetComponent<Mail>();
@@ -323,8 +357,13 @@ public class AnimationAndMovementController : MonoBehaviour
         }
     }
 
-    private void PickObject(GameObject mail)
+    void PickObject(GameObject mail)
     {
+        if (isDead)
+        {
+            return;
+        }
+
         Debug.Log($"Pick up mail");
         // Option 1: Destroy and increment some "mail in hand" count
         // Option 2: Attach mail to player's hand transform or inventory
@@ -339,6 +378,11 @@ public class AnimationAndMovementController : MonoBehaviour
     // This method can be called via an Animation Event at the right moment in the throw animation.
     void ThrowObject()
     {
+        if (isDead)
+        {
+            return;
+        }
+
         if (thrownObjectPrefab && throwingPosition)
         {
             bool canThrow = false;
