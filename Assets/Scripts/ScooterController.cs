@@ -5,93 +5,104 @@ using UnityEngine.InputSystem;
 public class ScooterController : MonoBehaviour
 {
     [Header("Movement Settings")]
-    public float moveSpeed = 10f;       // How fast the scooter moves forward/backward
-    public float turnSpeed = 50f;       // How fast the scooter rotates left/right
+    public float maxMoveSpeed = 50.0f; // Maximum forward speed
+    public float turnSpeed = 50.0f;    // Rotation speed for turning
+    public float secondsToMaxMoveSpeed = 10.0f; // Time to reach max speed
+    public float secondsToZeroSpeed = 5.0f;    // Time to slow to a stop
 
     [Header("Gravity Settings")]
     public float gravity = 9.81f;       // Gravity force
-    public float groundedGravity = -0.1f; // A slight negative force to keep the scooter "snapped" to the ground
-    
-    // Declare reference variables
-    PlayerInput playerInput;
+    public float groundedGravity = -0.1f; // Small downward force when grounded
+
+    // Reference variables
+    private PlayerInput playerInput;
     private CharacterController characterController;
 
-    // Variables to store player input values
-    Vector2 currentMovementInput;
-    Vector3 currentMovement;
-    bool isMovementPressed;
+    // Input and movement variables
+    private Vector2 currentMovementInput;
+    private float moveSpeed = 0.0f;
+    private float verticalSpeed = 0.0f;
 
     private void Awake()
     {
-        // Initially set reference variables
         playerInput = new PlayerInput();
         characterController = GetComponent<CharacterController>();
 
-        // Set the player input callbacks
+        // Set up input callbacks
         playerInput.CharacterControls.Move.started += OnMovementInput;
         playerInput.CharacterControls.Move.canceled += OnMovementInput;
         playerInput.CharacterControls.Move.performed += OnMovementInput;
     }
 
-    void OnMovementInput(InputAction.CallbackContext context)
+    private void OnMovementInput(InputAction.CallbackContext context)
     {
         currentMovementInput = context.ReadValue<Vector2>();
-        // Calculate movement direction based on player's orientation
-        currentMovement = (transform.forward * currentMovementInput.y + transform.right * currentMovementInput.x).normalized;
-        isMovementPressed = currentMovementInput.x != 0 || currentMovementInput.y != 0;
     }
 
-    void HandleRotation()
+    private void HandleAcceleration()
     {
-        // the change in position our character should point to
-        Vector3 positionToLookAt;
-        positionToLookAt.x = currentMovement.x;
-        positionToLookAt.y = 0.0f;
-        positionToLookAt.z = currentMovement.z;
-
-        // the current rotation of our character
-        Quaternion currentRotation = transform.rotation;
-
-        if (isMovementPressed)
+        if (currentMovementInput.y > 0) // Forward input (W key)
         {
-             // create a new rotation based on where the player is currently pressing
-            Quaternion targetRotation = Quaternion.LookRotation(positionToLookAt);
-            transform.rotation = Quaternion.Slerp(currentRotation, targetRotation, turnSpeed * Time.deltaTime);
+            float acceleration = maxMoveSpeed / secondsToMaxMoveSpeed;
+            moveSpeed += acceleration * Time.deltaTime;
         }
+        else // No forward input
+        {
+            float deceleration = maxMoveSpeed / secondsToZeroSpeed;
+            moveSpeed -= deceleration * Time.deltaTime;
+        }
+        moveSpeed = Mathf.Clamp(moveSpeed, 0, maxMoveSpeed);
+        // Optional: Uncomment for debugging
+        // Debug.Log($"Move speed = {moveSpeed}");
     }
 
-    void HandleGravity()
+    private void HandleRotation()
+    {
+        float turnInput = currentMovementInput.x; // Left/right input (A/D keys)
+        transform.Rotate(0, turnInput * turnSpeed * Time.deltaTime, 0);
+    }
+
+    private void HandleGravity()
     {
         if (characterController.isGrounded)
         {
-            // A small negative value keeps us firmly on the ground
-            currentMovement.y = groundedGravity;
+            verticalSpeed = groundedGravity; // Keep scooter grounded
         }
         else
         {
-            // Apply gravity over time if in the air
-            currentMovement.y -= gravity * Time.deltaTime;
+            verticalSpeed -= gravity * Time.deltaTime; // Apply gravity when airborne
         }
     }
 
     private void Update()
     {
+        HandleAcceleration();
         HandleRotation();
-        characterController.Move(currentMovement * Time.deltaTime * moveSpeed);
         HandleGravity();
+
+        // Calculate and apply movement
+        Vector3 horizontalMove = transform.forward * moveSpeed;
+        Vector3 verticalMove = Vector3.up * verticalSpeed;
+        characterController.Move((horizontalMove + verticalMove) * Time.deltaTime);
     }
 
-    void OnEnable()
+    private void OnEnable()
     {
-        // enable the character controls action map
         playerInput.CharacterControls.Enable();
         characterController.enabled = true;
+        Reset();
     }
 
-    void OnDisable()
+    private void OnDisable()
     {
-        // disable the character controls action map
         playerInput.CharacterControls.Disable();
         characterController.enabled = false;
+        Reset();
+    }
+
+    private void Reset()
+    {
+        moveSpeed = 0.0f;
+        verticalSpeed = 0.0f;   
     }
 }

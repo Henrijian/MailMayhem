@@ -5,9 +5,9 @@ using UnityEngine.InputSystem;
 [RequireComponent(typeof(Animator))]
 public class ThrowController : MonoBehaviour
 {
-    public GameObject mailPrefab;     // Assign in Inspector
-    public Transform handTransform;   // Transform of the hand or throw origin
-    public float throwForce = 10f;    // Adjust as needed
+    public GameObject thrownObjectPrefab;     // Assign in Inspector
+    public Transform throwingPosition;   // Transform of the hand or throw origin
+    public float throwForce = 20f;    // Adjust as needed
 
     // Declare reference variables
     PlayerInput playerInput;
@@ -29,11 +29,11 @@ public class ThrowController : MonoBehaviour
         throwHash = Animator.StringToHash("throw");
 
         // Set the player input callbacks
-        playerInput.CharacterControls.Throw.started += onThrow;
-        playerInput.CharacterControls.Throw.canceled += onThrow;
+        playerInput.CharacterControls.Throw.started += OnThrow;
+        playerInput.CharacterControls.Throw.canceled += OnThrow;
     }
 
-    void onThrow(InputAction.CallbackContext context)
+    void OnThrow(InputAction.CallbackContext context)
     {
         if (context.started)
         {
@@ -53,7 +53,7 @@ public class ThrowController : MonoBehaviour
     // This method can be called via an Animation Event at the right moment in the throw animation.
     public void SpawnMail()
     {
-        GameObject mail = Instantiate(mailPrefab, handTransform.position, handTransform.rotation);
+        GameObject mail = Instantiate(thrownObjectPrefab, throwingPosition.position, throwingPosition.rotation);
 
         // If you want it to fly outward, attach a Rigidbody to your mail prefab.
         Rigidbody mailRigidBody = mail.GetComponent<Rigidbody>();
@@ -77,14 +77,28 @@ public class ThrowController : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        if (other.CompareTag("Mail"))
+        if (thrownObjectPrefab && other.CompareTag(thrownObjectPrefab.tag))
         {
             Mail mailComponent = other.gameObject.GetComponent<Mail>();
-            if (mailComponent.IsCollectible)
+            if (mailComponent && mailComponent.IsCollectible)
             {
                 // Pickup logic
-                PickUpMail(other.gameObject);
+                PickObject(other.gameObject);
             }
+        }
+    }
+
+    void PickObject(GameObject mail)
+    {
+        Debug.Log($"Pick up mail");
+        // Option 1: Destroy and increment some "mail in hand" count
+        // Option 2: Attach mail to player's hand transform or inventory
+        // For now, let's just do a simple approach:
+        Destroy(mail);
+
+        if (DeliveryController.instance)
+        {
+            DeliveryController.instance.AddInventory();
         }
     }
 
@@ -96,5 +110,48 @@ public class ThrowController : MonoBehaviour
         // For now, let's just do a simple approach:
         Destroy(mail);
         // Now the player can throw again if you track an "ammo" system, etc.
+    }
+
+    // This method can be called via an Animation Event at the right moment in the throw animation.
+    void ThrowObject()
+    {
+        if (thrownObjectPrefab && throwingPosition)
+        {
+            bool canThrow = false;
+            if (DeliveryController.instance)
+            {
+                if (DeliveryController.instance.Inventory > 0)
+                {
+                    canThrow = true;
+                }
+                else
+                {
+                    canThrow = false;
+                    Debug.Log($"No more inventory");
+                }
+            }
+            else
+            {
+                canThrow = true;
+                Debug.Log($"No delivery system");
+            }
+
+            if (canThrow)
+            {
+                GameObject thrownObject = Instantiate(thrownObjectPrefab, throwingPosition.position, throwingPosition.rotation);
+
+                // If you want it to fly outward, attach a Rigidbody to your mail prefab.
+                Rigidbody thrownObjectRigidBody = thrownObject.GetComponent<Rigidbody>();
+                if (thrownObjectRigidBody != null)
+                {
+                    thrownObjectRigidBody.AddForce(transform.forward * throwForce, ForceMode.VelocityChange);
+                }
+
+                if (DeliveryController.instance)
+                {
+                    DeliveryController.instance.RemoveInventory();
+                }
+            }
+        }
     }
 }

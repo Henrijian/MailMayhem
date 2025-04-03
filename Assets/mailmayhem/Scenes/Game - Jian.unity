@@ -14238,10 +14238,6 @@ MonoBehaviour:
   audioSource: {fileID: 0}
   jumpParticlePrefab: {fileID: 275529630691657220, guid: ae7846fe681ea4829a515a1cdb761992,
     type: 3}
-  thrownObjectPrefab: {fileID: 8898513332339211283, guid: d63a0e7b07f164e459ae801335145cf7,
-    type: 3}
-  throwingPosition: {fileID: 1211489803}
-  throwForce: 10
 --- !u!143 &707659875
 CharacterController:
   m_ObjectHideFlags: 0
@@ -14439,6 +14435,22 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   inventory: 5
   delivered: 0
+--- !u!114 &707659893
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 707659871}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c2b4d67c351f54d63ab4e3af19f931ea, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  thrownObjectPrefab: {fileID: 8898513332339211283, guid: d63a0e7b07f164e459ae801335145cf7,
+    type: 3}
+  throwingPosition: {fileID: 1211489803}
+  throwForce: 10
 --- !u!1 &709956558
 GameObject:
   m_ObjectHideFlags: 0
@@ -21515,9 +21527,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c2b4d67c351f54d63ab4e3af19f931ea, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  mailPrefab: {fileID: 2446067745185892228, guid: fcf88aa2b6b2c43459472c224e45329e,
-    type: 3}
-  handTransform: {fileID: 0}
+  thrownObjectPrefab: {fileID: 0}
+  throwingPosition: {fileID: 0}
   throwForce: 10
 --- !u!1001 &1010995388
 PrefabInstance:
@@ -22388,6 +22399,10 @@ PrefabInstance:
         type: 3}
       insertIndex: -1
       addedObject: {fileID: 707659892}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: f2ee0bad40ee84752a65bcc2689c0246,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 707659893}
   m_SourcePrefab: {fileID: 100100000, guid: f2ee0bad40ee84752a65bcc2689c0246, type: 3}
 --- !u!1 &1079440631
 GameObject:
@@ -44876,9 +44891,6 @@ MonoBehaviour:
   jumpSound: {fileID: 0}
   audioSource: {fileID: 0}
   jumpParticlePrefab: {fileID: 0}
-  thrownObjectPrefab: {fileID: 0}
-  throwingPosition: {fileID: 0}
-  throwForce: 20
 --- !u!143 &195139615584431205
 CharacterController:
   m_ObjectHideFlags: 0
