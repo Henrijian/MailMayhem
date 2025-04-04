@@ -48,7 +48,7 @@ public class RespawnManager : MonoBehaviour
     }
 
     public void ReloadScene(){
-        SceneManager.LoadScene("Game - v2");
+        SceneManager.LoadScene("Game - v3");
     }
 
     public void DoEnemyRespawn(GameObject enemyPrefab, Vector3 respawnSpot, Quaternion respawnRotation, GameObject oldEnemy)    
