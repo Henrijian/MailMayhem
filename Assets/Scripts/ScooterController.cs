@@ -14,6 +14,11 @@ public class ScooterController : MonoBehaviour
     public float gravity = 9.81f;       // Gravity force
     public float groundedGravity = -0.1f; // Small downward force when grounded
 
+    [Header("Exhaust Smoke")]
+    public ParticleSystem exhaustSmoke;
+    public float minEmissionRate = 5f; // Idle emission
+    public float maxEmissionRate = 20f; // Full speed emission
+
     // Reference variables
     private PlayerInput playerInput;
     private CharacterController characterController;
@@ -74,6 +79,17 @@ public class ScooterController : MonoBehaviour
         }
     }
 
+    private void HandleExhaustSmoke()
+    {
+        if (exhaustSmoke)
+        {
+            var emission = exhaustSmoke.emission;
+            float speedRatio = moveSpeed / maxMoveSpeed;
+            float emissionRate = Mathf.Lerp(minEmissionRate, maxEmissionRate, speedRatio);
+            emission.rateOverTime = emissionRate;
+        }
+    }
+
     private void Update()
     {
         HandleAcceleration();
@@ -84,12 +100,18 @@ public class ScooterController : MonoBehaviour
         Vector3 horizontalMove = transform.forward * moveSpeed;
         Vector3 verticalMove = Vector3.up * verticalSpeed;
         characterController.Move((horizontalMove + verticalMove) * Time.deltaTime);
+
+        HandleExhaustSmoke();
     }
 
     private void OnEnable()
     {
         playerInput.CharacterControls.Enable();
         characterController.enabled = true;
+        if (exhaustSmoke)
+        {
+            exhaustSmoke.gameObject.SetActive(true);
+        }
         Reset();
     }
 
@@ -97,12 +119,21 @@ public class ScooterController : MonoBehaviour
     {
         playerInput.CharacterControls.Disable();
         characterController.enabled = false;
+        if (exhaustSmoke)
+        {
+            exhaustSmoke.gameObject.SetActive(false);
+        }
         Reset();
     }
 
     private void Reset()
     {
         moveSpeed = 0.0f;
-        verticalSpeed = 0.0f;   
+        verticalSpeed = 0.0f;
+        if (exhaustSmoke)
+        {
+            var emission = exhaustSmoke.emission;
+            emission.rateOverTime = 0;
+        }
     }
 }

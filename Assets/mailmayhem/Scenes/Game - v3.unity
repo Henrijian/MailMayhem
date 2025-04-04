@@ -5706,6 +5706,16 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1832839243055830893, guid: a6e85bbac541f4fba8a90b5ba47fda34,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4144667570890495786, guid: a6e85bbac541f4fba8a90b5ba47fda34,
+        type: 3}
+      propertyPath: exhaustParticles
+      value: 
+      objectReference: {fileID: 282975448}
     - target: {fileID: 5916518743780789743, guid: a6e85bbac541f4fba8a90b5ba47fda34,
         type: 3}
       propertyPath: m_Enabled
@@ -5776,6 +5786,12 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: a6e85bbac541f4fba8a90b5ba47fda34, type: 3}
+--- !u!198 &282975448 stripped
+ParticleSystem:
+  m_CorrespondingSourceObject: {fileID: 858110144677603022, guid: a6e85bbac541f4fba8a90b5ba47fda34,
+    type: 3}
+  m_PrefabInstance: {fileID: 282975447}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &284531040
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -43613,6 +43629,11 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1832839243055830893, guid: a6e85bbac541f4fba8a90b5ba47fda34,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 6975451036901015400, guid: a6e85bbac541f4fba8a90b5ba47fda34,
         type: 3}
       propertyPath: m_Name
