@@ -65,7 +65,10 @@ public class Enemy : Interactable {
         // set normal animations and remove this dead object from player target variablee
         Player.instance.GetComponent<CharacterCombat>().Normal();
         Player.instance.GetComponent<PlayerController>().focus = null;
-        Player.instance.GetComponent<CharacterCombat>().healthSlider.gameObject.SetActive(false);
+        if (Player.instance.GetComponent<CharacterCombat>().healthSlider)
+        {
+            Player.instance.GetComponent<CharacterCombat>().healthSlider.gameObject.SetActive(false);
+        }
 
         // remove player from this dead object target variable
         GetComponent<EnemyController>().target = null;
@@ -74,7 +77,10 @@ public class Enemy : Interactable {
         GetComponent<CharacterCombat>().Death();
 
         // disable battle ui
-        GetComponent<CharacterCombat>().healthSlider.gameObject.SetActive(false);
+        if (GetComponent<CharacterCombat>().healthSlider)
+        {
+            GetComponent<CharacterCombat>().healthSlider.gameObject.SetActive(false);
+        }
 
         // drop loot
         DropLoot();

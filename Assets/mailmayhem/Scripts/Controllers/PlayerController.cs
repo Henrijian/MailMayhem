@@ -90,7 +90,10 @@ public class PlayerController : MonoBehaviour {
                         focus.GetComponent<CharacterStats>().currentHealth > 0)
                     {
                         characterCombat.Battle();
-                        characterCombat.healthSlider.gameObject.SetActive(true);
+                        if (characterCombat.healthSlider)
+                        {
+                            characterCombat.healthSlider.gameObject.SetActive(true);
+                        }
                         if (Input.GetMouseButtonDown(1))
                         {
                             focus.GetComponent<Enemy>().Interact();
@@ -101,7 +104,10 @@ public class PlayerController : MonoBehaviour {
             else
             {
                 characterCombat.Normal();
-                characterCombat.healthSlider.gameObject.SetActive(false);
+                if (characterCombat.healthSlider)
+                {
+                    characterCombat.healthSlider.gameObject.SetActive(false);
+                }
             }
         }
         // WASD/Joystick MOVEMENT MODE
@@ -158,7 +164,10 @@ public class PlayerController : MonoBehaviour {
             if (ingameObj.CompareTag("Enemy") && ingameObj.GetComponent<CharacterStats>().currentHealth > 0)
             {
                 characterCombat.Battle();
-                characterCombat.healthSlider.gameObject.SetActive(true);
+                if (characterCombat.healthSlider)
+                {
+                    characterCombat.healthSlider.gameObject.SetActive(true);
+                }
                 FaceTarget(ingameObj.transform);
                 Debug.Log("Enemy in range " + gameObject.name);
                 if (Input.GetButtonDown("Interact"))
@@ -180,8 +189,14 @@ public class PlayerController : MonoBehaviour {
         if (ingameObj.CompareTag("Enemy"))
         {
             characterCombat.Normal();
-            characterCombat.healthSlider.gameObject.SetActive(false);
-            ingameObj.GetComponent<CharacterCombat>().healthSlider.gameObject.SetActive(false);
+            if (characterCombat.healthSlider)
+            {
+                characterCombat.healthSlider.gameObject.SetActive(false);
+            }
+            if (ingameObj.GetComponent<CharacterCombat>().healthSlider)
+            {
+                ingameObj.GetComponent<CharacterCombat>().healthSlider.gameObject.SetActive(false);
+            }
             Debug.Log("Enemy " + ingameObj.name + " not in range anymore");
         }
     }

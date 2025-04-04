@@ -5,7 +5,24 @@ public class DeliveryController : MonoBehaviour
 {
     public static DeliveryController instance;
 
-    public int score = 0;
+    public int inventory = 5;
+    public int delivered = 0;
+
+    public int Inventory
+    {
+        get
+        {
+            return inventory;
+        }
+    }
+
+    public int Delivered
+    {
+        get
+        {
+            return delivered;
+        }
+    }
 
     private void Awake()
     {
@@ -14,34 +31,28 @@ public class DeliveryController : MonoBehaviour
         else Destroy(gameObject);
     }
 
-    public void AddScore(int amount)
+    public void RemoveInventory()
     {
-        score += amount;
-        Debug.Log($"{score} mail delivered");
-    }
-
-    public int GetScore(){
-        return score;
-    }
-
-    // You may also want a method to reset or retrieve the score.
-    
-    private void OnTriggerEnter(Collider other)
-    {
-        if (other.CompareTag("Mail"))
+        if (inventory > 0)
         {
-            // Pickup logic
-            PickUpMail(other.gameObject);
+            inventory -= 1;
+            Debug.Log($"Remove inventory, {inventory} remained");
+        }
+        else
+        {
+            Debug.Log($"No inventory");
         }
     }
 
-    private void PickUpMail(GameObject mail)
+    public void AddInventory()
     {
-        Debug.Log($"Pick up mail");
-        // Option 1: Destroy and increment some "mail in hand" count
-        // Option 2: Attach mail to player's hand transform or inventory
-        // For now, let's just do a simple approach:
-        Destroy(mail);
-        // Now the player can throw again if you track an "ammo" system, etc.
+        inventory += 1;
+        Debug.Log($"Add inventory, {inventory} remained");
+    }
+
+    public void Deliver(int amount)
+    {
+        delivered += amount;
+        Debug.Log($"{delivered} delivered");
     }
 }

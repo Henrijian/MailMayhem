@@ -13,6 +13,8 @@ TagManager:
   - FxTemporaire
   - Collectable
   - AudioPlayer
+  - Ground
+  - Scooter
   layers:
   - Default
   - TransparentFX

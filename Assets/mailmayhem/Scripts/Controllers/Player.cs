@@ -43,7 +43,10 @@ public class Player : MonoBehaviour {
         GameObject.Find("GameManager").GetComponent<RespawnManager>().DeathUI.SetActive(true);
         
         // Disable the battle health slider.
-        GetComponent<CharacterCombat>().healthSlider.gameObject.SetActive(false);
+        if (GetComponent<CharacterCombat>().healthSlider)
+        {
+            GetComponent<CharacterCombat>().healthSlider.gameObject.SetActive(false);
+        }
 
         // Disable movement and input components to prevent further movement.
         if (playerMotor != null) {
