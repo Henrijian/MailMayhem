@@ -262,7 +262,7 @@ public class AnimationAndMovementController : MonoBehaviour
 
     IEnumerator JumpResetRoutine()
     {
-        yield return new WaitForSeconds(0.5f);
+        yield return new WaitForSeconds(0.1f);
         jumpCount = 0;
     }
 

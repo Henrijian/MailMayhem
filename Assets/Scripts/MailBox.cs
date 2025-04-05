@@ -3,22 +3,21 @@ using UnityEngine;
 public class MailBox : MonoBehaviour
 {
     public GameObject hitEffectPrefab;  // Assign your particle prefab in Inspector
-    public GameObject player;
-    private DestinationController destinationController;
-
-    void Awake(){
-        destinationController = player.GetComponent<DestinationController>();
-        if(destinationController == null){
-            Debug.LogError("destinationController is null:", destinationController);
-        }
-    } 
 
     private void OnTriggerEnter(Collider other)
     {
         // If the mail has a tag "Mail" or a Mail script
         if (other.CompareTag("Mail"))
         {
-            if(destinationController.getCurrentMailbox() == this.gameObject){
+            DestinationController destinationController = DestinationController.instance;
+            if (destinationController == null)
+            {
+                Debug.LogError("destinationController is null:", destinationController);
+                return;
+            }
+
+            if (destinationController.getCurrentMailbox() == this.gameObject)
+            {
                 // Increase score
                 DeliveryController.instance.Deliver(1);
                 AudioSource audioSource = GetComponent<AudioSource>();
