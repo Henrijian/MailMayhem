@@ -5,6 +5,7 @@ using TMPro;
 
 public class DestinationController : MonoBehaviour
 {
+    public static DestinationController instance;
     public List<GameObject> mailboxes;
     public GameObject predictedMailbox;
     [SerializeField] TextMeshProUGUI deliveryUI;
@@ -25,7 +26,11 @@ public class DestinationController : MonoBehaviour
         {
             Debug.LogError("CanvasGroup is null:", canvasGroup);
         }
+        // Singleton pattern (optional but convenient)
+        if (instance == null) instance = this;
+        else Destroy(gameObject);
     }
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {

@@ -265,6 +265,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   animator: {fileID: 95365673502658934}
+  deathClip: {fileID: 0}
 --- !u!114 &114071421985992542
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -322,7 +323,7 @@ MonoBehaviour:
   maxHealth:
     baseValue: 20
   damage:
-    baseValue: 2
+    baseValue: 30
   armor:
     baseValue: 0
 --- !u!114 &114452681239152420
