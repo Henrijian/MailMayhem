@@ -1,41 +1,47 @@
-using System;
-// using Unity.VisualScripting;
 using UnityEngine;
 
 public class CollectItems : MonoBehaviour
 {
-    // AudioSource audioSource;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    [Header("Audio")]
     public AudioClip successAudioClip;
     public AudioClip failedAudioClip;
-    void Start()
-    {
-        // audioSource = GetComponent<AudioSource>();
-
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-
-    }
 
     private void OnTriggerEnter(Collider other)
     {
-        if (other.tag == "Player")
+        // 1. Only trigger if the colliding object is tagged "Player"
+        if (!other.CompareTag("Player"))
         {
-            AudioSource audioSource = other.gameObject.AddComponent<AudioSource>();
-            // AudioSource audioSource = other.AddComponent<AudioSource>();
-            audioSource.PlayOneShot(successAudioClip);
-            Destroy(gameObject);
-
+            // Optional: play failed audio if you want, e.g.:
+            /*
+            if (failedAudioClip != null)
+                AudioSource.PlayClipAtPoint(failedAudioClip, transform.position);
+            */
+            return;
         }
 
-        // AudioClip clip = other.tag == "Player" ? successAudioClip : failedAudioClip;
-        // AudioSource audioSource = other.AddComponent<AudioSource>();
-        // audioSource.clip = clip;
-        // audioSource.Play();
-        // Destroy(gameObject);
+        // 2. Retrieve or create an AudioSource on the Player to play success sound
+        AudioSource audioSource = other.GetComponent<AudioSource>();
+        if (!audioSource)
+            audioSource = other.gameObject.AddComponent<AudioSource>();
 
+        // 3. Play the success sound
+        if (successAudioClip != null)
+            audioSource.PlayOneShot(successAudioClip);
+
+        // 4. Increase the Player’s health by 20
+        //    (Assumes the Player object or its child has a PlayerStats component)
+        PlayerStats playerStats = other.GetComponent<PlayerStats>();
+        if (playerStats != null)
+        {
+            playerStats.Heal(20);
+            Debug.Log("Player healed by 20 HP!");
+        }
+        else
+        {
+            Debug.LogWarning("No PlayerStats found on the Player!");
+        }
+
+        // 5. Destroy this pickup object so it can’t be collected again
+        Destroy(gameObject);
     }
 }
