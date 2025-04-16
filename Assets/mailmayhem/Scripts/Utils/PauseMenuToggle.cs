@@ -6,6 +6,9 @@ using UnityEngine;
 public class PauseMenuToggle : MonoBehaviour 
 {
     private CanvasGroup canvasGroup;
+    public CanvasGroup defaultCanvas;
+    public CanvasGroup[] canvases;
+
     // Start is called before the first frame update
     void Awake()
     {
@@ -20,6 +23,14 @@ public class PauseMenuToggle : MonoBehaviour
     {
         if (Input.GetKeyUp (KeyCode.Escape)) {
             if (canvasGroup.interactable) {
+                foreach(CanvasGroup canvas in canvases) {
+                    canvas.interactable = false;
+                    canvas.blocksRaycasts = false;
+                    canvas.alpha = 0f;
+                }
+                defaultCanvas.interactable = true;
+                defaultCanvas.blocksRaycasts = true;
+                defaultCanvas.alpha = 1f;
                 canvasGroup.interactable = false;
                 canvasGroup.blocksRaycasts = false;
                 canvasGroup.alpha = 0f;

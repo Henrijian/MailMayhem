@@ -23,7 +23,7 @@ public class CollectItems : MonoBehaviour
         AudioSource audioSource = other.GetComponent<AudioSource>();
         if (!audioSource)
             audioSource = other.gameObject.AddComponent<AudioSource>();
-
+            
         // 3. Play the success sound
         if (successAudioClip != null)
             audioSource.PlayOneShot(successAudioClip);
@@ -34,7 +34,8 @@ public class CollectItems : MonoBehaviour
         if (playerStats != null)
         {
             playerStats.Heal(20);
-            Debug.Log("Player healed by 20 HP!");
+            playerStats.HealHunger(12);
+            Debug.Log("Player healed by 20 HP and hunger restored!");
         }
         else
         {
