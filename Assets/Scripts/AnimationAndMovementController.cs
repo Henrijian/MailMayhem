@@ -222,10 +222,12 @@ public class AnimationAndMovementController : MonoBehaviour
     {
         if (jumpRequested)
         {
-            if (characterController.isGrounded || (jumpCount > 0 && jumpCount < 3))
+            // Debug.Log($"jumpRequested = true, characterController.isGrounded = {characterController.isGrounded}, jumpCount = {jumpCount}");
+            bool raycastIsGrounded = this.raycastIsGrounded();
+            if ((characterController.isGrounded || raycastIsGrounded) || (jumpCount > 0 && jumpCount < 3))
             {
                 int preJumpCount = jumpCount;
-                if (characterController.isGrounded)
+                if (characterController.isGrounded || raycastIsGrounded)
                 {
                     jumpCount = 1;
                 }
@@ -313,5 +315,9 @@ public class AnimationAndMovementController : MonoBehaviour
         // disable the character controls action map
         characterController.enabled = false;
         playerInput.CharacterControls.Disable();
+    }
+
+    bool raycastIsGrounded() {
+        return Physics.Raycast(transform.position, Vector3.down, 0.5f);
     }
 }
