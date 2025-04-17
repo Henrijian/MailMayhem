@@ -241,8 +241,8 @@ public class AnimationAndMovementController : MonoBehaviour
                 }
                 animator.SetInteger(jumpCountHash, jumpCount);
                 SetupJumpVariables();
-                currentMovement.y += initialJumpVelocities[jumpCount];
-                appliedMovement.y += initialJumpVelocities[jumpCount];
+                currentMovement.y = initialJumpVelocities[jumpCount];
+                appliedMovement.y = initialJumpVelocities[jumpCount];
                 isJumpAnimating = true;
                 animator.SetBool(isJumpingHash, true);
 
