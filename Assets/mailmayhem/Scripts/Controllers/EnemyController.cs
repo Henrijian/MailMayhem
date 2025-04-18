@@ -5,7 +5,8 @@ using System.Collections;
 /* Makes enemies follow and attack the player */
 
 [RequireComponent(typeof(CharacterCombat))]
-public class EnemyController : MonoBehaviour {
+public class EnemyController : MonoBehaviour
+{
 
 	public float lookRadius = 10f;
 
@@ -20,16 +21,16 @@ public class EnemyController : MonoBehaviour {
 		combatManager = GetComponent<CharacterCombat>();
 	}
 
-	void Update ()
+	void Update()
 	{
-        // Check enemy health to continue
-        if (GetComponent<CharacterStats>().currentHealth <= 0)
-            return;
+		// Check enemy health to continue
+		if (GetComponent<CharacterStats>().currentHealth <= 0)
+			return;
 
-        // check target object
-        target = Player.instance.transform;
-        if (target == null)
-            return;
+		// check target object
+		target = Player.instance.transform;
+		if (target == null)
+			return;
 
 		// Get the distance to the player
 		float distance = Vector3.Distance(target.position, transform.position);
@@ -38,46 +39,47 @@ public class EnemyController : MonoBehaviour {
 		if (distance <= lookRadius)
 		{
 			// Move towards the player
+			Debug.Log(target.name);
 			agent.SetDestination(target.position);
 			if (distance <= agent.stoppingDistance)
 			{
-                // In Battle
-                GetComponent<CharacterCombat>().Battle();
+				// In Battle
+				GetComponent<CharacterCombat>().Battle();
 				if (combatManager.healthSlider)
 				{
 					combatManager.healthSlider.gameObject.SetActive(true);
 				}
 
-                // Check Player Health
-                if (Player.instance.playerStats.currentHealth > 0)
-                {
-                    // Attack               
-                    combatManager.Attack(Player.instance.playerStats);
-                    FaceTarget();
-                }
-                else
-                {
-                    // Stop battles animations
-                    GetComponent<CharacterCombat>().Normal();
+				// Check Player Health
+				if (Player.instance.playerStats.currentHealth > 0)
+				{
+					// Attack               
+					combatManager.Attack(Player.instance.playerStats);
+					FaceTarget();
+				}
+				else
+				{
+					// Stop battles animations
+					GetComponent<CharacterCombat>().Normal();
 					if (combatManager.healthSlider)
 					{
 						combatManager.healthSlider.gameObject.SetActive(false);
 					}
-                    target = null;
-                }               
+					target = null;
+				}
 			}
 		}
 	}
 
 	// Point towards the player
-	void FaceTarget ()
+	void FaceTarget()
 	{
 		Vector3 direction = (target.position - transform.position).normalized;
 		Quaternion lookRotation = Quaternion.LookRotation(new Vector3(direction.x, 0, direction.z));
 		transform.rotation = Quaternion.Slerp(transform.rotation, lookRotation, Time.deltaTime * 5f);
 	}
 
-	void OnDrawGizmosSelected ()
+	void OnDrawGizmosSelected()
 	{
 		Gizmos.color = Color.red;
 		Gizmos.DrawWireSphere(transform.position, lookRadius);
