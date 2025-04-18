@@ -20,5 +20,14 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/mailmayhem/Scenes/Game - v3.unity
     guid: 2dbe5005eba924f3fa14f492d6949d72
+  - enabled: 1
+    path: Assets/mailmayhem/Scenes/Game - easy.unity
+    guid: e869db3dee68a49ce8d94af4bba9fdca
+  - enabled: 1
+    path: Assets/mailmayhem/Scenes/Game - dream.unity
+    guid: 388d3e6c6f5ad488db5eeff5b15ab2f6
+  - enabled: 1
+    path: Assets/mailmayhem/Scenes/Game - credits.unity
+    guid: 46ebeafe6ad7b4796a342456ac8ceeb4
   m_configObjects: {}
   m_UseUCBPForAssetBundles: 0

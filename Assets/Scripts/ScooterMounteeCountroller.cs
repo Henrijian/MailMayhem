@@ -21,6 +21,7 @@ public class ScooterMounteeCountroller : MonoBehaviour
 
         // Enable scooter controller
         scooterController.enabled = true;
+        GetComponent<AudioSource>().Play();
     }
 
     public void Unmount(Transform rider)
@@ -33,5 +34,6 @@ public class ScooterMounteeCountroller : MonoBehaviour
 
         // Disable scooter controller
         scooterController.enabled = false;
+        GetComponent<AudioSource>().Stop();
     }
 }

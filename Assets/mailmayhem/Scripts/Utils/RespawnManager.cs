@@ -4,7 +4,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.SceneManagement;
 
-public class RespawnManager : MonoBehaviour 
+public class RespawnManager : MonoBehaviour
 {
     [Header("[Player Respawn Settings]")]
     public GameObject playerPrefab;
@@ -47,11 +47,13 @@ public class RespawnManager : MonoBehaviour
         Debug.LogFormat("Respawn Player {0}", newPlayer.name);
     }
 
-    public void ReloadScene(){
-        SceneManager.LoadScene("Game - v3");
+    public void ReloadScene()
+    {
+        // SceneManager.LoadScene(sceneName);
+        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
 
-    public void DoEnemyRespawn(GameObject enemyPrefab, Vector3 respawnSpot, Quaternion respawnRotation, GameObject oldEnemy)    
+    public void DoEnemyRespawn(GameObject enemyPrefab, Vector3 respawnSpot, Quaternion respawnRotation, GameObject oldEnemy)
     {
         // Create a new player
         GameObject newEnemy = Instantiate(enemyPrefab, respawnSpot, respawnRotation) as GameObject;

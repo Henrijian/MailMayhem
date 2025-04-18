@@ -9,7 +9,7 @@ public class PlayerKnockback : MonoBehaviour
     public float knockbackForce = 8f;
     // Optionally, remove vertical force by zeroing out the y component.
     public bool onlyHorizontal = true;
-    
+
     // Curve for smoothing knockback force deceleration.
     public AnimationCurve knockbackCurve = AnimationCurve.EaseInOut(0, 1, 0.3f, 0);
 
@@ -89,6 +89,7 @@ public class PlayerKnockback : MonoBehaviour
         movement.y = verticalVelocity;
 
         // Apply the computed movement.
-        controller.Move(movement * Time.deltaTime);
+        if (controller.enabled)
+            controller.Move(movement * Time.deltaTime);
     }
 }
