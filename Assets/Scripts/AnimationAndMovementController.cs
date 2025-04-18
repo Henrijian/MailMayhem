@@ -109,7 +109,9 @@ public class AnimationAndMovementController : MonoBehaviour
     {
         currentMovementInput = context.ReadValue<Vector2>();
         // Calculate movement direction based on player's orientation
+        float prevY = currentMovement.y;
         currentMovement = (transform.forward * currentMovementInput.y + transform.right * currentMovementInput.x).normalized;
+        currentMovement.y = prevY;
         currentRunMovement = currentMovement * runMultiplier;
         isMovementPressed = currentMovementInput.x != 0 || currentMovementInput.y != 0;
     }
@@ -191,7 +193,7 @@ public class AnimationAndMovementController : MonoBehaviour
     void HandleGravity()
     {
         bool isFalling = currentMovement.y <= 0.0f;
-        float fallMultiplier = 2.0f;
+        float fallMultiplier = 1.0f;
 
         if (characterController.isGrounded) // apply proper gravity if the player is grounded or not
         {
