@@ -92,5 +92,13 @@ public class CharacterCombat : MonoBehaviour
 
         Debug.Log(transform.name + " attacking for " + myStats.damage.GetValue() + " damage");
         enemyStats.TakeDamage(myStats.damage.GetValue());
+        GameObject[] player = GameObject.FindGameObjectsWithTag("Player");
+        if (player.Length != 0)
+        {
+            AudioSource audioSource = player[0].GetComponent<AudioSource>();
+            if (audioSource)
+                audioSource.Play();
+        }
+
     }
 }
